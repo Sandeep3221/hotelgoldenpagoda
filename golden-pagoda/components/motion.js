@@ -3,6 +3,18 @@
 import { Children, useEffect, useRef, useState } from 'react';
 import { I } from './icons';
 import { photo } from '@/lib/content';
+import localImages from '@/lib/images';
+import { gsap } from '@/lib/gsap-config';
+
+export function resolveLocalSrc(src) {
+  if (typeof src !== 'string') return src;
+  const match = src.match(/photo-([0-9]+-[a-z0-9]+)/i);
+  if (match && localImages[match[1]]) {
+    return `/images/${match[1]}.webp`;
+  }
+  return src;
+}
+
 function useVisible(ref, enabled = true) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -24,21 +36,163 @@ function useVisible(ref, enabled = true) {
   }, [ref, enabled]);
   return visible;
 }
-export function Reveal({ as: Tag = 'div', className = '', children, ...props }) {
+
+export function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...props }) {
   const ref = useRef(null);
-  const visible = useVisible(ref);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.add('in');
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          delay,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+            once: true,
+          },
+          onStart: () => el.classList.add('in'),
+        },
+      );
+    }, ref);
+
+    return () => ctx.revert();
+  }, [delay]);
+
   return (
-    <Tag ref={ref} className={`${className}${visible ? ' in' : ''}`} {...props}>
+    <Tag ref={ref} className={className} {...props}>
       {children}
     </Tag>
   );
 }
+
+export function MagneticButton({
+  children,
+  className = '',
+  href,
+  onClick,
+  range = 12,
+  type = 'button',
+  ...props
+}) {
+  const wrapRef = useRef(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const canHoverRef = useRef(false);
+
+  useEffect(() => {
+    canHoverRef.current =
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }, []);
+
+  const handleMouseMove = (e) => {
+    if (!canHoverRef.current || !wrapRef.current) return;
+    const rect = wrapRef.current.getBoundingClientRect();
+    const dx = e.clientX - rect.left - rect.width / 2;
+    const dy = e.clientY - rect.top - rect.height / 2;
+    setOffset({
+      x: (dx / rect.width) * range,
+      y: (dy / rect.height) * range,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    if (offset.x !== 0 || offset.y !== 0) setOffset({ x: 0, y: 0 });
+  };
+
+  const Comp = href ? 'a' : 'button';
+
+  return (
+    <span
+      ref={wrapRef}
+      className="hp-magnetic-wrap"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+      }}
+    >
+      <Comp
+        href={href}
+        onClick={onClick}
+        type={href ? undefined : type}
+        className={`hp-magnetic-btn ${className}`.trim()}
+        {...props}
+      >
+        {children}
+      </Comp>
+    </span>
+  );
+}
+
+export function TiltCard({ children, className = '', max = 5, as: Tag = 'div', ...props }) {
+  const ref = useRef(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const canHoverRef = useRef(false);
+
+  useEffect(() => {
+    canHoverRef.current =
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }, []);
+
+  const handleMouseMove = (e) => {
+    if (!canHoverRef.current || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: -py * max * 2,
+      ry: px * max * 2,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    if (tilt.rx !== 0 || tilt.ry !== 0) setTilt({ rx: 0, ry: 0 });
+  };
+
+  return (
+    <Tag
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`hp-tilt-card ${className}`.trim()}
+      style={{
+        transform: `perspective(1000px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
+      }}
+      {...props}
+    >
+      {children}
+    </Tag>
+  );
+}
+
 export function Counter({ end, suffix = '', children, ...props }) {
   const ref = useRef(null);
   const visible = useVisible(ref);
   const [value, setValue] = useState(null);
   useEffect(() => {
     if (!visible) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(end % 1 ? end.toFixed(1) : end);
+      return;
+    }
     let frame;
     const start = performance.now();
     const step = (now) => {
@@ -56,18 +210,21 @@ export function Counter({ end, suffix = '', children, ...props }) {
     </b>
   );
 }
-export function Photo({ parallax = false, className = '', style, ...props }) {
+
+export function Photo({ parallax = false, className = '', style, src, ...props }) {
   const ref = useRef(null);
   const [broken, setBroken] = useState(false);
   const [offset, setOffset] = useState(null);
+  const resolvedSrc = resolveLocalSrc(src);
+
   useEffect(() => {
     if (!parallax || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     let frame;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const rect = ref.current?.parentElement.getBoundingClientRect();
-        if (rect) setOffset(((rect.top + rect.height / 2 - innerHeight / 2) / innerHeight) * -60);
+        const rect = ref.current?.parentElement?.getBoundingClientRect();
+        if (rect) setOffset(((rect.top + rect.height / 2 - innerHeight / 2) / innerHeight) * -36);
       });
     };
     update();
@@ -81,9 +238,11 @@ export function Photo({ parallax = false, className = '', style, ...props }) {
       removeEventListener('resize', update);
     };
   }, [parallax]);
+
   return (
     <img
       ref={ref}
+      src={resolvedSrc}
       {...props}
       className={`${className}${broken ? ' broken' : ''}`}
       style={{
@@ -96,6 +255,7 @@ export function Photo({ parallax = false, className = '', style, ...props }) {
     />
   );
 }
+
 export function Carousel({ children, className = 'carousel', as, index, onChange }) {
   const slides = Children.toArray(children).filter((child) => typeof child !== 'string');
   const [localIndex, setLocalIndex] = useState(0);
@@ -152,6 +312,7 @@ export function Carousel({ children, className = 'carousel', as, index, onChange
     </div>
   );
 }
+
 export function RoomGallery({ room }) {
   const [index, setIndex] = useState(0);
   return (

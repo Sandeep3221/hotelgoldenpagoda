@@ -1,21 +1,23 @@
 import H, { photo as P } from '@/lib/content';
 import { I } from '@/components/icons';
 import { BookLink, BookingForm } from '@/components/booking';
-import { Reveal, Photo, Carousel, RoomGallery } from '@/components/motion';
+import { Reveal, Photo, Carousel, RoomGallery, TiltCard } from '@/components/motion';
 const C = H.config;
 const roomUrl = (r) => '/rooms/' + r.slug + '.html';
 const distUrl = (d) => '/explore/' + d.slug + '.html';
 export function RoomCard({ r, i = 0 }) {
   return (
-    <Reveal className={'room-card reveal d' + (i + 1)} as="article">
-      <a className="media zoom" href={roomUrl(r)}>
-        <span className="tag">{r.tag}</span>
-        <Photo
-          loading="lazy"
-          src={P(r.photos[0], 900, 680)}
-          alt={r.name + ' at Hotel Golden Pagoda, M.G. Marg Gangtok'}
-        />
-      </a>
+    <Reveal className={'room-card reveal d' + (i + 1)} delay={i * 0.08} as="article">
+      <TiltCard max={4} className="room-card-tilt">
+        <a className="media zoom" href={roomUrl(r)}>
+          <span className="tag">{r.tag}</span>
+          <Photo
+            loading="lazy"
+            src={P(r.photos[0], 900, 680)}
+            alt={r.name + ' at Hotel Golden Pagoda, M.G. Marg Gangtok'}
+          />
+        </a>
+      </TiltCard>
       <div className="body">
         <div className="meta">
           <span>
@@ -130,16 +132,20 @@ export function DistrictCards() {
     <Reveal
       key={d.slug}
       className={'dest ' + (i < 2 ? 'wide' : '') + ' reveal d' + ((i % 3) + 1)}
-      href={distUrl(d)}
-      as="a"
+      delay={(i % 3) * 0.08}
+      as="div"
     >
-      <Photo loading="lazy" src={P(d.photo, 1000)} alt={d.name + ' district, ' + d.region} />
-      <span className="arrow">{I.arrow}</span>
-      <div className="in">
-        <small>{d.region}</small>
-        <h3>{d.name}</h3>
-        <p>{d.intro.split('. ')[0]}.</p>
-      </div>
+      <TiltCard max={4} className="dest-tilt">
+        <a className="dest-link" href={distUrl(d)}>
+          <Photo loading="lazy" src={P(d.photo, 1000)} alt={d.name + ' district, ' + d.region} />
+          <span className="arrow">{I.arrow}</span>
+          <div className="in">
+            <small>{d.region}</small>
+            <h3>{d.name}</h3>
+            <p>{d.intro.split('. ')[0]}.</p>
+          </div>
+        </a>
+      </TiltCard>
     </Reveal>
   ));
 }

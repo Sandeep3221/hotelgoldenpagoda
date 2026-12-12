@@ -5,41 +5,18 @@ import { usePathname } from 'next/navigation';
 import H from '@/lib/content';
 import { I } from '@/components/icons';
 import { BookLink } from '@/components/booking';
+
 const C = H.config;
 const ROOT = '/';
 const NAV = [
-  {
-    k: 'home',
-    t: 'Home',
-    h: 'index.html',
-  },
-  {
-    k: 'about',
-    t: 'About Us',
-    h: 'about.html',
-  },
-  {
-    k: 'rooms',
-    t: 'Rooms',
-    h: 'rooms.html',
-  },
-  {
-    k: 'explore',
-    t: 'Explore Sikkim',
-    h: 'explore.html',
-  },
-  {
-    k: 'contact',
-    t: 'Contact Us',
-    h: 'contact.html',
-  },
-  {
-    k: 'live',
-    t: 'Live Conditions',
-    h: 'live-conditions.html',
-    live: true,
-  },
+  { k: 'home', t: 'Home', h: 'index.html' },
+  { k: 'about', t: 'About Us', h: 'about.html' },
+  { k: 'rooms', t: 'Rooms', h: 'rooms.html' },
+  { k: 'explore', t: 'Explore Sikkim', h: 'explore.html' },
+  { k: 'contact', t: 'Contact Us', h: 'contact.html' },
+  { k: 'live', t: 'Live Conditions', h: 'live-conditions.html', live: true },
 ];
+
 export default function Header() {
   const pathname = usePathname();
   const section =
@@ -48,25 +25,27 @@ export default function Header() {
       : pathname.split('/')[1].replace('.html', '').replace('live-conditions', 'live');
   const [open, setOpen] = useState(false);
   const [scroll, setScroll] = useState(0);
+
   useEffect(() => {
-    const update = () => setScroll(scrollY);
+    const update = () => setScroll(window.scrollY);
     update();
-    addEventListener('scroll', update, {
-      passive: true,
-    });
-    return () => removeEventListener('scroll', update);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
+
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
   useEffect(() => {
     if (!open) return;
     const close = (e) => {
       if (e.key === 'Escape') setOpen(false);
     };
-    addEventListener('keydown', close);
-    return () => removeEventListener('keydown', close);
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
   }, [open]);
+
   return (
     <>
       <a className="skip" href="#main">
@@ -80,84 +59,78 @@ export default function Header() {
               {I.logo}
               <span>
                 <span className="brand-name">Golden Pagoda</span>
-                <span className="brand-sub">Hotel · M.G. Marg · Gangtok</span>
+                <span className="brand-sub">M.G. Marg · Gangtok</span>
               </span>
             </a>
+
             <nav className="nav" aria-label="Primary">
-              {NAV.map((n, index) => (
+              {NAV.map((n) => (
                 <a
-                  className={'nav-link ' + (section === n.k ? 'active' : '')}
+                  className={'nav-link' + (section === n.k ? ' active' : '')}
                   href={ROOT + n.h}
-                  key={index}
+                  key={n.k}
                 >
-                  {n.live ? <i className="live-dot"></i> : ''}
+                  {n.live ? <i className="live-dot" aria-hidden="true" /> : null}
                   {n.t}
                 </a>
               ))}
             </nav>
+
             <div className="header-cta">
               <a className="header-phone" href={'tel:' + C.phoneHref}>
                 {I.phone}
                 {C.phone}
               </a>
-              <BookLink className="btn btn-sm">Book Now</BookLink>
+              <BookLink magnetic className="btn btn-sm">Book Now</BookLink>
               <button
+                type="button"
                 onClick={() => setOpen((value) => !value)}
                 className="burger"
                 aria-label="Open menu"
                 aria-expanded={open}
               >
-                <span></span>
-                <span></span>
-                <span></span>
+                <span />
+                <span />
+                <span />
               </button>
             </div>
           </div>
         </header>
+
         <div className="drawer" aria-hidden={!open} inert={!open}>
-          {NAV.map((n, i) => (
-            <a
-              key={n.k}
-              onClick={() => setOpen(false)}
-              className="d-link"
-              style={{
-                transitionDelay: 0.15 + i * 0.06 + 's',
-              }}
-              href={ROOT + n.h}
-            >
-              <small>0{i + 1}</small>
-              {n.t}
-            </a>
-          ))}
-          <>
+          <div className="drawer-inner">
+            <div className="drawer-links">
+              {NAV.map((n, i) => (
+                <a
+                  key={n.k}
+                  onClick={() => setOpen(false)}
+                  className={'d-link' + (section === n.k ? ' active' : '')}
+                  style={{ transitionDelay: 0.08 + i * 0.04 + 's' }}
+                  href={ROOT + n.h}
+                >
+                  <small>0{i + 1}</small>
+                  <span>{n.t}</span>
+                </a>
+              ))}
+            </div>
             <div className="d-foot">
               <a href={'tel:' + C.phoneHref}>{C.phone}</a>
               <a href={'mailto:' + C.email}>{C.email}</a>
               <span>{C.address}</span>
+              <BookLink onClick={() => setOpen(false)} className="btn btn-gold">
+                Book Your Stay {I.arrow}
+              </BookLink>
             </div>
-            <BookLink
-              onClick={() => setOpen(false)}
-              className="btn btn-gold"
-              style={{
-                marginTop: '30px',
-                alignSelf: 'flex-start',
-              }}
-            >
-              Book Your Stay {I.arrow}
-            </BookLink>
-          </>
+          </div>
         </div>
       </div>
-      <div className="fab">
+
+      <div className={'fab' + (scroll > 360 ? ' fab-ready' : '')}>
         <button
+          type="button"
           className={'top' + (scroll > 700 ? ' show' : '')}
           aria-label="Back to top"
-          onClick={() =>
-            scrollTo({
-              top: 0,
-              behavior: 'smooth',
-            })
-          }
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
           {I.up}
         </button>
@@ -176,13 +149,12 @@ export default function Header() {
           {I.whatsapp}
         </a>
       </div>
+
       <div className={'mobile-book' + (scroll > 500 ? ' show' : '')}>
-        <>
-          <a className="call" href={'tel:' + C.phoneHref} aria-label="Call hotel">
-            {I.phone}
-          </a>
-          <BookLink className="btn">Book Now {I.arrow}</BookLink>
-        </>
+        <a className="call" href={'tel:' + C.phoneHref} aria-label="Call hotel">
+          {I.phone}
+        </a>
+        <BookLink className="btn">Book Now {I.arrow}</BookLink>
       </div>
     </>
   );

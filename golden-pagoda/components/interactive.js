@@ -15,26 +15,32 @@ export function Hero({ children }) {
     return () => clearTimeout(timer);
   }, [index, slides.length, restart]);
   return (
-    <section className="hero" aria-label="Welcome">
-      {elements.map((child) => {
-        const position = slides.indexOf(child);
-        return position < 0
-          ? child
-          : cloneElement(child, {
-              className: `hero-slide${position === index ? ' active' : ''}`,
-            });
-      })}
-      <div className="hero-dots" aria-label="Slides">
-        {slides.map((_, n) => (
-          <button
-            key={n}
-            className={index === n ? 'active' : ''}
-            aria-label={`Slide ${n + 1}`}
-            onClick={() => { setIndex(n); setRestart(value => value + 1); }}
-          >
-            <i key={`${index}-${restart}`} />
-          </button>
-        ))}
+    <section className="hp-hero-shell" aria-label="Welcome">
+      <div className="hero">
+        {elements.map((child) => {
+          const position = slides.indexOf(child);
+          return position < 0
+            ? child
+            : cloneElement(child, {
+                className: `hero-slide${position === index ? ' active' : ''}`,
+              });
+        })}
+        <div className="hero-dots" aria-label="Slides">
+          {slides.map((_, n) => (
+            <button
+              type="button"
+              key={n}
+              className={index === n ? 'active' : ''}
+              aria-label={`Slide ${n + 1}`}
+              onClick={() => {
+                setIndex(n);
+                setRestart((value) => value + 1);
+              }}
+            >
+              <i key={`${index}-${restart}`} />
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -82,12 +88,13 @@ export function Testimonials() {
         </div>
       </div>
       <div className="testi-nav">
-        <button className="arr" aria-label="Previous review" onClick={() => go(index - 1)}>
+        <button type="button" className="arr" aria-label="Previous review" onClick={() => go(index - 1)}>
           {I.left}
         </button>
         <div className="testi-dots">
           {H.testimonials.map((t, k) => (
             <button
+              type="button"
               key={t.s}
               className={k === index ? 'active' : ''}
               aria-label={`Review ${k + 1}`}
@@ -95,7 +102,7 @@ export function Testimonials() {
             />
           ))}
         </div>
-        <button className="arr" aria-label="Next review" onClick={() => go(index + 1)}>
+        <button type="button" className="arr" aria-label="Next review" onClick={() => go(index + 1)}>
           {I.right}
         </button>
       </div>
