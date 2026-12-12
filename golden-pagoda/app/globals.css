@@ -230,7 +230,7 @@ em.accent,
 
 /* ---------- Internal Page Editorial Introductions ---------- */
 .pg-intro {
-  padding: calc(var(--header-h) + clamp(28px, 4vw, 52px)) 0 clamp(32px, 4vw, 48px);
+  padding: calc(var(--header-h) + clamp(38px, 4.5vw, 62px)) 0 clamp(32px, 4vw, 48px);
   background: var(--white);
   border-bottom: 1px solid var(--line);
 }
@@ -955,6 +955,7 @@ img.broken {
 .map-frame iframe {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
@@ -1761,16 +1762,21 @@ mark {
 }
 
 .map-embed {
+  position: relative;
   border-radius: 20px;
   overflow: hidden;
+  width: 100%;
   height: 260px;
   background: #1a1f1c;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .map-embed iframe {
+  display: block;
   width: 100%;
   height: 100%;
+  min-width: 100%;
+  min-height: 100%;
   border: 0;
 }
 
@@ -2402,7 +2408,7 @@ mark {
   .room-detail,
   .contact-grid,
   .map-wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .split.rev > :first-child,
   .room-show.rev .carousel,
@@ -2442,13 +2448,43 @@ mark {
     width: calc(100% - 24px);
   }
   .section {
-    padding: 48px 0;
+    padding: 40px 0;
+  }
+  .section.tight {
+    padding: 32px 0;
   }
   .pg-intro {
-    padding: calc(var(--header-h) + 22px) 0 28px;
+    padding: calc(var(--header-h) + 20px) 0 22px;
+  }
+  .pg-intro h1 {
+    font-size: clamp(1.85rem, 7.6vw, 2.45rem);
+    line-height: 1.08;
+  }
+  .pg-intro-split,
+  .pg-intro-compact {
+    gap: 18px;
   }
   .pg-intro-mosaic {
     gap: 10px;
+  }
+  .sec-head {
+    margin-bottom: 22px;
+  }
+  .sec-head.split {
+    gap: 12px;
+  }
+  .stats {
+    gap: 8px 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  .stat b {
+    font-size: clamp(1.12rem, 4.6vw, 1.45rem);
+    white-space: nowrap;
+  }
+  .stat span {
+    font-size: 0.72rem;
+    line-height: 1.3;
   }
   .g2,
   .g3,
@@ -2458,31 +2494,228 @@ mark {
   .wx-grid,
   .tips,
   .fest-wrap,
-  .source-grid {
+  .source-grid,
+  .timeline {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .value,
+  .comfort-item,
+  .guide-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  .map-wrap {
+    border-radius: 18px;
+    min-height: 0;
+  }
+  .map-side {
+    padding: 16px;
+    max-height: 290px;
+  }
+  .place-btn {
+    padding: 10px 12px;
+  }
+  .map-frame {
+    min-height: 260px;
+    height: 260px;
+  }
+  .room-show {
+    gap: 18px;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+  }
+  .carousel {
+    border-radius: 18px;
+  }
+  .c-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .room-show .actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .room-show .actions .btn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .room-show .actions .link-arrow {
+    white-space: nowrap;
+    font-size: 0.82rem;
+    flex: none;
+  }
+  .room-detail {
+    gap: 20px;
   }
   .amen-list {
     grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 14px 0 24px;
+  }
+  .amen-list li {
+    padding: 10px 12px;
+    font-size: 0.84rem;
   }
   .spec-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 18px 0 24px;
+  }
+  .spec {
+    padding: 12px 10px;
+    border-radius: 14px;
+  }
+  .spec b {
+    font-size: 0.96rem;
+  }
+  .book-box {
+    padding: 16px;
+    border-radius: 18px;
   }
   .room-show ul.ticks {
     columns: 1;
   }
+  .subnav {
+    top: calc(var(--header-h) + 6px);
+    box-shadow: 0 -12px 0 rgba(255, 255, 255, 0.94);
+  }
+  .subnav .container {
+    width: 100%;
+    padding: 8px 10px;
+    gap: 4px;
+  }
+  .subnav a {
+    padding: 6px 9px;
+    font-size: 0.72rem;
+  }
+  .search-panel {
+    padding: 14px;
+    border-radius: 18px;
+    margin-top: 18px;
+  }
   .form {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
   .d-switch {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .d-switch a {
+    aspect-ratio: 4 / 3;
+    padding: 12px;
+    font-size: 0.96rem;
+    border-radius: 14px;
   }
   .search-input {
     flex-wrap: wrap;
-    border-radius: 18px;
-    padding: 8px 12px;
+    border-radius: 14px;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .search-input input {
+    padding: 8px 0;
+    font-size: 0.9rem;
   }
   .search-input select {
     width: 100%;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+  }
+  .chips {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .chip {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+  .place {
+    padding: 10px;
+    border-radius: 18px;
+  }
+  .place .body {
+    padding: 12px 4px 4px;
+  }
+  .place h3 {
+    font-size: 1.12rem;
+  }
+  .facts-bar {
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .facts-bar div {
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .facts-bar b {
+    font-size: 0.92rem;
+  }
+  .spot {
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+  .spot .media {
+    border-radius: 18px;
+  }
+  .contact-grid {
+    gap: 18px;
+  }
+  .contact-form-card,
+  .contact-concierge {
+    min-width: 0;
+    padding: 18px 14px;
+    border-radius: 20px;
+    gap: 16px;
+  }
+  .contact-concierge-list {
+    gap: 10px;
+  }
+  .contact-concierge-list li {
+    gap: 10px;
+    padding-bottom: 10px;
+    min-width: 0;
+  }
+  .contact-concierge-list li > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .contact-concierge-ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .contact-concierge-list a,
+  .contact-concierge-list span {
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+  .map-embed {
+    height: 240px;
+    border-radius: 16px;
+  }
+  .contact-arrival {
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 0.84rem;
+  }
+  .wx {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  .alert-strip {
+    padding: 14px;
+    border-radius: 16px;
+    gap: 12px;
   }
   .doc-table thead,
   .road-table thead {
@@ -2492,13 +2725,14 @@ mark {
   .road-table tr {
     display: block;
     border-bottom: 1px solid var(--line);
-    padding: 12px 0;
+    padding: 10px 0;
   }
   .doc-table td,
   .road-table td {
     display: block;
     border: 0;
-    padding: 6px 16px;
+    padding: 4px 14px;
+    font-size: 0.86rem;
   }
   .forecast div {
     padding: 8px 2px;
@@ -2506,5 +2740,31 @@ mark {
   }
   .thumbs {
     gap: 6px;
+  }
+  .cta-band {
+    padding: 24px 16px;
+    border-radius: 22px;
+  }
+  .cta-band .row {
+    gap: 16px;
+  }
+  .cta-band .actions {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .cta-band .actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 374px) {
+  .contact-concierge-list a[href^='mailto:'] {
+    font-size: 0.71rem;
   }
 }

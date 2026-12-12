@@ -4,7 +4,7 @@ import { Reveal } from '@/components/motion';
 import { ContactForm, Tabs, TabPanel } from '@/components/interactive';
 import metadataByPage from '@/lib/metadata';
 
-export const metadata = metadataByPage['contact.html'];
+export const metadata = metadataByPage['contact'];
 
 const C = H.config;
 

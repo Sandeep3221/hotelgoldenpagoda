@@ -1,22 +1,23 @@
+import Link from 'next/link';
 import H, { photo as P } from '@/lib/content';
 import { I } from '@/components/icons';
 import { BookLink, BookingForm } from '@/components/booking';
 import { Reveal, Photo, Carousel, RoomGallery, TiltCard } from '@/components/motion';
 const C = H.config;
-const roomUrl = (r) => '/rooms/' + r.slug + '.html';
-const distUrl = (d) => '/explore/' + d.slug + '.html';
+const roomUrl = (r) => '/rooms/' + r.slug;
+const distUrl = (d) => '/explore/' + d.slug;
 export function RoomCard({ r, i = 0 }) {
   return (
     <Reveal className={'room-card reveal d' + (i + 1)} delay={i * 0.08} as="article">
       <TiltCard max={4} className="room-card-tilt">
-        <a className="media zoom" href={roomUrl(r)}>
+        <Link className="media zoom" href={roomUrl(r)}>
           <span className="tag">{r.tag}</span>
           <Photo
             loading="lazy"
             src={P(r.photos[0], 900, 680)}
             alt={r.name + ' at Hotel Golden Pagoda, M.G. Marg Gangtok'}
           />
-        </a>
+        </Link>
       </TiltCard>
       <div className="body">
         <div className="meta">
@@ -34,13 +35,13 @@ export function RoomCard({ r, i = 0 }) {
           </span>
         </div>
         <h3>
-          <a href={roomUrl(r)}>{r.name}</a>
+          <Link href={roomUrl(r)}>{r.name}</Link>
         </h3>
         <p>{r.short}</p>
         <div className="foot">
-          <a className="link-arrow" href={roomUrl(r)}>
+          <Link className="link-arrow" href={roomUrl(r)}>
             View Room {I.arrow}
-          </a>
+          </Link>
           <BookLink className="btn btn-sm">Book</BookLink>
         </div>
       </div>
@@ -105,9 +106,9 @@ export function RoomShowcase() {
         </ul>
         <div className="actions">
           <BookLink className="btn">Book This Room {I.arrow}</BookLink>
-          <a className="link-arrow" href={roomUrl(r)}>
+          <Link className="link-arrow" href={roomUrl(r)}>
             Room Details {I.arrow}
-          </a>
+          </Link>
         </div>
       </Reveal>
     </article>
@@ -122,7 +123,7 @@ export function DistrictCards() {
       as="div"
     >
       <TiltCard max={4} className="dest-tilt">
-        <a className="dest-link" href={distUrl(d)}>
+        <Link className="dest-link" href={distUrl(d)}>
           <Photo loading="lazy" src={P(d.photo, 1000)} alt={d.name + ' district, ' + d.region} />
           <span className="arrow">{I.arrow}</span>
           <div className="in">
@@ -130,7 +131,7 @@ export function DistrictCards() {
             <h3>{d.name}</h3>
             <p>{d.intro.split('. ')[0]}.</p>
           </div>
-        </a>
+        </Link>
       </TiltCard>
     </Reveal>
   ));

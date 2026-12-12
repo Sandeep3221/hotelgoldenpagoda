@@ -3,7 +3,7 @@ import { Reveal } from '@/components/motion';
 import { WeatherProvider, LiveStatus, WeatherAlerts, WeatherCards } from '@/components/weather';
 import metadataByPage from '@/lib/metadata';
 
-export const metadata = metadataByPage['live-conditions.html'];
+export const metadata = metadataByPage['live-conditions'];
 
 export default function Page() {
   return (

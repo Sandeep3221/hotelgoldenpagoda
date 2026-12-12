@@ -5,7 +5,7 @@ import { ExploreProvider, SearchPanel, SearchResults } from '@/components/explor
 import ExplorePlanner from '@/components/explore-planner';
 import metadataByPage from '@/lib/metadata';
 
-export const metadata = metadataByPage['explore.html'];
+export const metadata = metadataByPage['explore'];
 
 export default function Page() {
   return (

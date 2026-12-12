@@ -1,7 +1,8 @@
+import Link from 'next/link';
 import H, { photo as P } from '@/lib/content';
 import { I } from '@/components/icons';
 import { Photo, TiltCard } from '@/components/motion';
-const distUrl = (d) => '/explore/' + d.slug + '.html';
+const distUrl = (d) => '/explore/' + d.slug;
 const distOf = (slug) => H.districts.find((d) => d.slug === slug);
 export default function PlaceCard({ p, q = '' }) {
   const d = distOf(p.d);
@@ -35,10 +36,10 @@ export default function PlaceCard({ p, q = '' }) {
         />
       </TiltCard>
       <div className="body">
-        <a className="loc" href={distUrl(d)}>
+        <Link className="loc" href={distUrl(d)}>
           {I.pin}
           {d.name} · {d.region}
-        </a>
+        </Link>
         <h3>{hl(p.name)}</h3>
         <p>{hl(p.desc)}</p>
         <div className="facts">

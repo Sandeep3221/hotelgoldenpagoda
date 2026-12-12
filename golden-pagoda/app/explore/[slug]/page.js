@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import H, { photo as P } from '@/lib/content';
 import { I } from '@/components/icons';
 import { BookLink } from '@/components/booking';
@@ -6,7 +7,7 @@ import { DistrictPlaces } from '@/components/explore';
 import metadataByPage from '@/lib/metadata';
 import { notFound } from 'next/navigation';
 
-const distUrl = (d) => '/explore/' + d.slug + '.html';
+const distUrl = (d) => '/explore/' + d.slug;
 
 export const dynamicParams = false;
 
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  return metadataByPage['explore/' + slug + '.html'];
+  return metadataByPage['explore/' + slug];
 }
 
 export default async function Page({ params }) {
@@ -66,9 +67,9 @@ export default async function Page({ params }) {
             <h2>
               Discover <em className="accent">{d.name}</em>
             </h2>
-            <a className="link-arrow" href="/live-conditions.html">
+            <Link className="link-arrow" href="/live-conditions">
               Check weather &amp; roads {I.arrow}
-            </a>
+            </Link>
           </div>
           <DistrictPlaces district={d.slug} />
         </div>
@@ -78,16 +79,16 @@ export default async function Page({ params }) {
         <div className="container">
           <div className="sec-head split">
             <h2>Keep exploring Sikkim</h2>
-            <a className="btn btn-outline btn-sm" href="/explore.html">
+            <Link className="btn btn-outline btn-sm" href="/explore">
               Full Sikkim Guide {I.arrow}
-            </a>
+            </Link>
           </div>
           <div className="d-switch">
             {H.districts.map((x) => (
-              <a key={x.slug} href={distUrl(x)} className={x.slug === d.slug ? 'current' : ''}>
+              <Link key={x.slug} href={distUrl(x)} className={x.slug === d.slug ? 'current' : ''}>
                 <Photo loading="lazy" src={P(x.photo, 400, 400)} alt="" />
                 {x.name}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -108,9 +109,9 @@ export default async function Page({ params }) {
               </div>
               <div className="actions">
                 <BookLink className="btn btn-gold">Book Your Stay {I.arrow}</BookLink>
-                <a className="btn btn-light" href="/contact.html">
+                <Link className="btn btn-light" href="/contact">
                   Plan a Trip
-                </a>
+                </Link>
               </div>
             </div>
           </Reveal>

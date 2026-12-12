@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { I } from '@/components/icons';
 import { BookLink, BookingForm } from '@/components/booking';
 import { Reveal, Counter, Photo, TiltCard } from '@/components/motion';
@@ -6,7 +7,7 @@ import { Hero, Testimonials } from '@/components/interactive';
 import HomeAmenities from '@/components/home-amenities';
 import metadataByPage from '@/lib/metadata';
 
-export const metadata = metadataByPage['index.html'];
+export const metadata = metadataByPage['index'];
 
 export default function Page() {
   return (
@@ -100,9 +101,9 @@ export default function Page() {
               <BookLink magnetic className="btn btn-maroon">
                 Book Now {I.arrow}
               </BookLink>
-              <a href="/rooms.html" className="btn btn-glass">
+              <Link href="/rooms" className="btn btn-glass">
                 Explore Rooms
-              </a>
+              </Link>
             </div>
           </div>
         </Hero>
@@ -197,9 +198,9 @@ export default function Page() {
                 </div>
 
                 <div className="hp-story-cta">
-                  <a className="btn btn-outline" href="/about.html">
+                  <Link className="btn btn-outline" href="/about">
                     Discover our story {I.arrow}
-                  </a>
+                  </Link>
                 </div>
               </Reveal>
             </div>
@@ -215,9 +216,9 @@ export default function Page() {
                   Rest well, <em className="hp-editorial">wake inspired.</em>
                 </h2>
               </Reveal>
-              <a className="btn btn-outline" href="/rooms.html">
+              <Link className="btn btn-outline" href="/rooms">
                 View All Rooms {I.arrow}
-              </a>
+              </Link>
             </div>
 
             <div className="hp-rooms-rail">
@@ -275,9 +276,9 @@ export default function Page() {
                         <span>Dinner &amp; Bar</span>
                       </div>
                     </div>
-                    <a className="btn btn-gold btn-sm" href="/contact.html">
+                    <Link className="btn btn-gold btn-sm" href="/contact">
                       Reserve a Table {I.arrow}
-                    </a>
+                    </Link>
                   </div>
                 </TiltCard>
 
@@ -320,9 +321,9 @@ export default function Page() {
                   Monasteries, glacial lakes, tea gardens and the Old Silk Route — our guide to
                   every corner of Sikkim begins at your hotel door.
                 </p>
-                <a className="btn btn-outline" href="/explore.html">
+                <Link className="btn btn-outline" href="/explore">
                   Open the Sikkim Guide {I.arrow}
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -390,9 +391,9 @@ export default function Page() {
                   </p>
                 </div>
                 <div className="hp-cta-actions">
-                  <a className="btn btn-gold" href="/live-conditions.html">
+                  <Link className="btn btn-gold" href="/live-conditions">
                     Live Conditions {I.arrow}
-                  </a>
+                  </Link>
                   <BookLink className="btn btn-glass">Book Your Stay</BookLink>
                 </div>
               </div>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import H from '@/lib/content';
 import { I } from '@/components/icons';
 import { RoomCards, RoomDetail } from '@/components/content';
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  return metadataByPage['rooms/' + slug + '.html'];
+  return metadataByPage['rooms/' + slug];
 }
 
 export default async function Page({ params }) {
@@ -34,9 +35,9 @@ export default async function Page({ params }) {
             <h1>{r.name}</h1>
             <p className="lead">{r.short}</p>
           </div>
-          <a className="btn btn-outline btn-sm" href="/rooms.html">
+          <Link className="btn btn-outline btn-sm" href="/rooms">
             All Rooms {I.arrow}
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -50,9 +51,9 @@ export default async function Page({ params }) {
         <div className="container">
           <div className="sec-head split">
             <h2>Other rooms</h2>
-            <a className="btn btn-outline btn-sm" href="/rooms.html">
+            <Link className="btn btn-outline btn-sm" href="/rooms">
               Compare All Rooms {I.arrow}
-            </a>
+            </Link>
           </div>
           <div className="grid g2">
             <RoomCards skip={r.slug} />

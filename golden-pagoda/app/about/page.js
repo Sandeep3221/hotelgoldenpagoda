@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import { BookLink } from '@/components/booking';
 import { Reveal, Counter, Photo, TiltCard } from '@/components/motion';
 import { LocationMap } from '@/components/interactive';
 import { I } from '@/components/icons';
 import metadataByPage from '@/lib/metadata';
 
-export const metadata = metadataByPage['about.html'];
+export const metadata = metadataByPage['about'];
 
 export default function Page() {
   return (
@@ -163,9 +164,9 @@ export default function Page() {
               </div>
               <div className="actions">
                 <BookLink className="btn btn-gold">Book Now {I.arrow}</BookLink>
-                <a className="btn btn-light" href="/rooms.html">
+                <Link className="btn btn-light" href="/rooms">
                   View Rooms
-                </a>
+                </Link>
               </div>
             </div>
           </Reveal>

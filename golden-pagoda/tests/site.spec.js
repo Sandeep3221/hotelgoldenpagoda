@@ -20,18 +20,37 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', route => route.request().url().includes('api.open-meteo.com') ? route.fulfill({ json: forecast() }) : route.abort());
 });
 
-test('all legacy and App Router URLs render, with metadata and valid 404s', async ({ page, request }) => {
+test('all clean URLs and legacy redirects render cleanly, with metadata and valid 404s', async ({ page, request }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  for (const route of ['index', ...pages]) {
-    const response = await page.goto(`/${route}.html`);
+  for (const route of ['', ...pages]) {
+    const response = await page.goto(`/${route}`);
     expect(response.status()).toBe(200);
     await expect(page.locator('main h1')).toBeVisible();
-    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://www.hotelgoldenpagoda.com/${route === 'index' ? '' : route + '.html'}`);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://www.hotelgoldenpagoda.com/${route}`);
     await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /.+/);
   }
+  const legacyRedirects = [
+    ['/index.html', '/'],
+    ['/about.html', '/about'],
+    ['/rooms.html', '/rooms'],
+    ['/rooms/deluxe.html', '/rooms/deluxe'],
+    ['/explore.html', '/explore'],
+    ['/explore/gangtok.html', '/explore/gangtok'],
+    ['/contact.html', '/contact'],
+    ['/live-conditions.html', '/live-conditions'],
+  ];
+  for (const [legacy, clean] of legacyRedirects) {
+    const res = await request.get(legacy, { maxRedirects: 0 });
+    expect(res.status(), legacy).toBe(308);
+    expect(res.headers()['location'], legacy).toBe(clean);
+  }
+  await page.goto('/rooms/deluxe');
+  await expect(page.locator('header .nav-link.active')).toHaveText('Rooms');
+  await page.goto('/explore/gangtok');
+  await expect(page.locator('header .nav-link.active')).toHaveText('Explore Sikkim');
   for (const route of ['', ...pages, 'sitemap.xml', 'robots.txt', 'assets/img/favicon.svg']) expect((await request.get(`/${route}`)).status()).toBe(200);
-  for (const route of ['rooms/missing.html', 'explore/missing.html', 'missing']) expect((await request.get(`/${route}`)).status()).toBe(404);
+  for (const route of ['rooms/missing', 'explore/missing', 'rooms/missing.html', 'explore/missing.html', 'missing']) expect((await request.get(`/${route}`)).status()).toBe(404);
   await page.goto('/');
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   expect(schema['@type']).toBe('Hotel');
@@ -40,7 +59,7 @@ test('all legacy and App Router URLs render, with metadata and valid 404s', asyn
 });
 
 test('room gallery, thumbnails and booking dates remain synchronized', async ({ page, context }) => {
-  await page.goto('/rooms/deluxe.html');
+  await page.goto('/rooms/deluxe');
   await page.getByRole('button', { name: 'Next photo', exact: true }).click();
   await expect(page.locator('.c-count')).toHaveText('2 / 5');
   await page.getByRole('button', { name: 'Show photo 4', exact: true }).click();
@@ -67,6 +86,7 @@ test('room gallery, thumbnails and booking dates remain synchronized', async ({ 
 
 test('search, query parameters, district filters, highlighting and FAQ', async ({ page }) => {
   await page.goto('/explore.html?q=lake&cat=Nature');
+  await expect(page).toHaveURL(/\/explore\?q=lake&cat=Nature$/);
   await expect(page.getByRole('searchbox')).toHaveValue('lake');
   await expect(page.locator('mark').first()).toBeAttached();
   await page.getByRole('searchbox').fill('<img onerror=alert(1)>');
@@ -78,16 +98,17 @@ test('search, query parameters, district filters, highlighting and FAQ', async (
   await page.locator('.faq-q').nth(1).click();
   await expect(page.locator('.faq-q').nth(1)).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('.faq-q').first()).toHaveAttribute('aria-expanded', 'false');
-  await page.goto('/explore/gangtok.html');
+  await page.goto('/explore/gangtok');
   await page.getByRole('button', { name: 'Spiritual', exact: true }).click();
   await expect(page.locator('.spot')).toHaveCount(3);
 });
 
 test('location map, legal deep links and contact validation', async ({ page }) => {
-  await page.goto('/about.html');
+  await page.goto('/about');
   await page.getByRole('button', { name: 'Lal Bazaar' }).click();
   await expect(page.locator('iframe')).toHaveAttribute('src', /daddr=Lal%20Bazaar/);
   await page.goto('/contact.html#terms');
+  await expect(page).toHaveURL(/\/contact#terms$/);
   await expect(page.locator('#terms')).toBeVisible();
   await page.getByRole('button', { name: 'Privacy Policy', exact: true }).click();
   await expect(page.locator('#privacy')).toBeVisible();
@@ -102,7 +123,7 @@ test('location map, legal deep links and contact validation', async ({ page }) =
 });
 
 test('live forecasts, severe weather, service failure and recovery', async ({ page }) => {
-  await page.goto('/live-conditions.html');
+  await page.goto('/live-conditions');
   await expect(page.locator('.wx')).toHaveCount(9);
   await expect(page.locator('.forecast > div')).toHaveCount(5);
   await expect(page.locator('.alert-strip.green')).toBeVisible();
@@ -135,9 +156,9 @@ test('mobile navigation and all pages fit the viewport', async ({ page }) => {
   expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
   await page.keyboard.press('Escape');
   await expect(page.locator('.drawer')).toHaveAttribute('aria-hidden', 'true');
-  for (const route of ['index', ...pages]) {
-    await page.goto(`/${route}.html`);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), route).toBeLessThanOrEqual(1);
+  for (const route of ['', ...pages]) {
+    await page.goto(`/${route}`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), route || '/').toBeLessThanOrEqual(1);
   }
 });
 

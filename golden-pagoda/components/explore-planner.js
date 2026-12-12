@@ -1,9 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import H from '@/lib/content';
 import { I } from '@/components/icons';
 import { BookLink } from '@/components/booking';
+import { gsap } from '@/lib/gsap-config';
 
 const PERMIT_ZONES = [
   {
@@ -171,6 +173,46 @@ export default function ExplorePlanner() {
   const [modeIdx, setModeIdx] = useState(0);
   const [festIdx, setFestIdx] = useState(0);
 
+  const tabsWrapRef = useRef(null);
+  const tabPillRef = useRef(null);
+  const tabBtnRefs = useRef({});
+
+  const moveTabPill = useCallback((el, immediate = false) => {
+    const pill = tabPillRef.current;
+    if (!pill || !el || !el.offsetWidth) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.killTweensOf(pill);
+    if (immediate || reduced) {
+      gsap.set(pill, { x: el.offsetLeft, width: el.offsetWidth, opacity: 1 });
+      return;
+    }
+    const curX = Number(gsap.getProperty(pill, 'x')) || el.offsetLeft;
+    const targetX = el.offsetLeft;
+    const targetW = el.offsetWidth;
+    const movingRight = targetX >= curX;
+    gsap
+      .timeline()
+      .to(pill, {
+        x: movingRight ? curX + (targetX - curX) * 0.25 : targetX,
+        width: Math.max(targetW, Math.abs(targetX - curX) + targetW * 0.45),
+        duration: 0.12,
+        ease: 'power2.out',
+      })
+      .to(pill, {
+        x: targetX,
+        width: targetW,
+        duration: 0.28,
+        ease: 'back.out(1.4)',
+      });
+  }, []);
+
+  useEffect(() => {
+    moveTabPill(tabBtnRefs.current[tab], true);
+    const onResize = () => moveTabPill(tabBtnRefs.current[tab], true);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [moveTabPill, tab]);
+
   const activeZone = PERMIT_ZONES[zoneIdx];
   const permitInfo = activeZone[nationality];
   const activeMode = TRANSPORT[modeIdx];
@@ -189,7 +231,13 @@ export default function ExplorePlanner() {
               interactive field guide.
             </p>
           </div>
-          <div className="ex-mode-tabs" role="tablist" aria-label="Trip planning sections">
+          <div
+            ref={tabsWrapRef}
+            className="ex-mode-tabs"
+            role="tablist"
+            aria-label="Trip planning sections"
+          >
+            <span ref={tabPillRef} className="ex-mode-pill" aria-hidden="true" />
             {[
               ['permits', '01 · Permits & Entry'],
               ['transport', '02 · Getting Here'],
@@ -197,10 +245,16 @@ export default function ExplorePlanner() {
             ].map(([id, label]) => (
               <button
                 key={id}
+                ref={(el) => {
+                  tabBtnRefs.current[id] = el;
+                }}
                 type="button"
                 role="tab"
                 aria-selected={tab === id}
-                onClick={() => setTab(id)}
+                onClick={() => {
+                  setTab(id);
+                  moveTabPill(tabBtnRefs.current[id]);
+                }}
                 className={`ex-mode-tab${tab === id ? ' active' : ''}`}
               >
                 {label}
@@ -273,12 +327,12 @@ export default function ExplorePlanner() {
               </div>
 
               <div className="ex-pass-foot">
-                <a className="btn btn-gold btn-sm" href="/contact.html">
+                <Link className="btn btn-gold btn-sm" href="/contact">
                   Ask Our Travel Desk {I.arrow}
-                </a>
-                <a className="ex-pass-link" href="/live-conditions.html">
+                </Link>
+                <Link className="ex-pass-link" href="/live-conditions">
                   Check live road status {I.arrow}
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -322,9 +376,9 @@ export default function ExplorePlanner() {
                 <BookLink className="btn btn-gold btn-sm">
                   Book M.G. Marg Base {I.arrow}
                 </BookLink>
-                <a className="ex-pass-link" href="/rooms.html">
+                <Link className="ex-pass-link" href="/rooms">
                   See rooms &amp; suites {I.arrow}
-                </a>
+                </Link>
               </div>
             </div>
           </div>

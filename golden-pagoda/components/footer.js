@@ -1,9 +1,9 @@
+import Link from 'next/link';
 import H from '@/lib/content';
 import { I } from '@/components/icons';
 import { BookLink } from '@/components/booking';
 
 const C = H.config;
-const ROOT = '/';
 
 export default function Footer() {
   return (
@@ -11,13 +11,13 @@ export default function Footer() {
       <div className="container">
         <div className="f-top">
           <div>
-            <a className="brand" href={ROOT + 'index.html'}>
+            <Link className="brand" href="/">
               {I.logo}
               <span>
                 <span className="brand-name">Golden Pagoda</span>
                 <span className="brand-sub">M.G. Marg · Gangtok</span>
               </span>
-            </a>
+            </Link>
             <p className="f-desc">
               A warm Sikkimese welcome in the heart of Gangtok — steps from M.G. Marg&apos;s
               cafés, monasteries and mountain views.
@@ -42,18 +42,18 @@ export default function Footer() {
             <h4>The Hotel</h4>
             <ul>
               <li>
-                <a href={ROOT + 'about.html'}>Our Story</a>
+                <Link href="/about">Our Story</Link>
               </li>
               <li>
-                <a href={ROOT + 'rooms.html'}>Rooms &amp; Suites</a>
+                <Link href="/rooms">Rooms &amp; Suites</Link>
               </li>
               {H.rooms.map((r) => (
                 <li key={r.slug}>
-                  <a href={ROOT + 'rooms/' + r.slug + '.html'}>{r.name}</a>
+                  <Link href={`/rooms/${r.slug}`}>{r.name}</Link>
                 </li>
               ))}
               <li>
-                <a href={ROOT + 'index.html#amenities'}>Amenities</a>
+                <Link href="/#amenities">Amenities</Link>
               </li>
             </ul>
           </div>
@@ -62,15 +62,15 @@ export default function Footer() {
             <h4>Explore</h4>
             <ul>
               <li>
-                <a href={ROOT + 'explore.html'}>Explore Sikkim</a>
+                <Link href="/explore">Explore Sikkim</Link>
               </li>
               {H.districts.map((d) => (
                 <li key={d.slug}>
-                  <a href={ROOT + 'explore/' + d.slug + '.html'}>{d.name}</a>
+                  <Link href={`/explore/${d.slug}`}>{d.name}</Link>
                 </li>
               ))}
               <li>
-                <a href={ROOT + 'live-conditions.html'}>Live Weather &amp; Roads</a>
+                <Link href="/live-conditions">Live Weather &amp; Roads</Link>
               </li>
             </ul>
           </div>
@@ -107,9 +107,9 @@ export default function Footer() {
             reserved.
           </span>
           <nav aria-label="Legal">
-            <a href={ROOT + 'contact.html#privacy'}>Privacy Policy</a>
-            <a href={ROOT + 'contact.html#terms'}>Terms &amp; Conditions</a>
-            <a href={ROOT + 'sitemap.xml'}>Sitemap</a>
+            <Link href="/contact#privacy">Privacy Policy</Link>
+            <Link href="/contact#terms">Terms &amp; Conditions</Link>
+            <a href="/sitemap.xml">Sitemap</a>
           </nav>
         </div>
 

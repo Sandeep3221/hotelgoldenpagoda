@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import { I } from '@/components/icons';
 import { BookingForm } from '@/components/booking';
 import { Reveal, Photo } from '@/components/motion';
 import { RoomShowcase } from '@/components/content';
 import metadataByPage from '@/lib/metadata';
 
-export const metadata = metadataByPage['rooms.html'];
+export const metadata = metadataByPage['rooms'];
 
 export default function Page() {
   return (
@@ -20,9 +21,9 @@ export default function Page() {
                 Calm, heated, Wi-Fi-connected rooms and suites directly above M.G. Marg.
               </p>
             </div>
-            <a className="link-arrow" href="/contact.html">
+            <Link className="link-arrow" href="/contact">
               Group or custom enquiries {I.arrow}
-            </a>
+            </Link>
           </div>
           <div className="booking" aria-label="Check availability">
             <BookingForm label="Check Availability" showHeader={true} />
@@ -84,9 +85,9 @@ export default function Page() {
                 </p>
               </div>
               <div className="actions">
-                <a className="btn btn-gold" href="/contact.html">
+                <Link className="btn btn-gold" href="/contact">
                   Send an Enquiry {I.arrow}
-                </a>
+                </Link>
               </div>
             </div>
           </Reveal>

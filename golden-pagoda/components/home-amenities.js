@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { I } from '@/components/icons';
 import { BookLink } from '@/components/booking';
 
@@ -14,7 +15,7 @@ const ITEMS = [
     detail:
       'Start with Temi tea and hot breakfast, or unwind upstairs at sunset with steamed momos, thukpa, tandoor plates and local brews.',
     ctaLabel: 'Reserve a Table',
-    ctaHref: '/contact.html',
+    ctaHref: '/contact',
   },
   {
     key: 'desk',
@@ -25,7 +26,7 @@ const ITEMS = [
     detail:
       'Our local desk arranges restricted-area permits, registered Sikkim taxis and tailored day trips right from the lobby.',
     ctaLabel: 'Explore Sikkim',
-    ctaHref: '/explore.html',
+    ctaHref: '/explore',
   },
   {
     key: 'heater',
@@ -36,7 +37,7 @@ const ITEMS = [
     detail:
       'Designed for crisp mountain nights — every category includes winter heating, warm timber accents and restful bedding.',
     ctaLabel: 'Explore Rooms',
-    ctaHref: '/rooms.html',
+    ctaHref: '/rooms',
   },
   {
     key: 'service',
@@ -58,7 +59,7 @@ const ITEMS = [
     detail:
       'Seamless complimentary Wi-Fi across rooms and dining areas backed by full power backup so stays never skip a beat.',
     ctaLabel: 'Contact Desk',
-    ctaHref: '/contact.html',
+    ctaHref: '/contact',
   },
 ];
 
@@ -115,9 +116,9 @@ export default function HomeAmenities() {
               {current.ctaLabel} {I.arrow}
             </BookLink>
           ) : (
-            <a href={current.ctaHref} className="btn btn-gold btn-sm">
+            <Link href={current.ctaHref} className="btn btn-gold btn-sm">
               {current.ctaLabel} {I.arrow}
-            </a>
+            </Link>
           )}
         </div>
       </div>

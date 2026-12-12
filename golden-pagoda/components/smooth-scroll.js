@@ -13,6 +13,7 @@ export default function SmoothScrollProvider({ children }) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    window.__lenis = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -25,6 +26,7 @@ export default function SmoothScrollProvider({ children }) {
     return () => {
       gsap.ticker.remove(onTick);
       lenis.destroy();
+      if (window.__lenis === lenis) delete window.__lenis;
     };
   }, []);
 
