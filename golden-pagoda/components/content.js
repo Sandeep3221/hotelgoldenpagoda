@@ -61,53 +61,39 @@ export function RoomShowcase() {
         ))}
       </Carousel>
       <Reveal className="reveal d1" as="div">
-        <span className="num">0{i + 1}</span>
-        <span className="eyebrow">{r.tag}</span>
-        <h2
-          style={{
-            fontSize: 'clamp(2rem,3.4vw,2.9rem)',
-          }}
-        >
-          {r.name}
-        </h2>
-        <p
-          className="lead"
-          style={{
-            fontSize: '1.05rem',
-          }}
-        >
-          {r.short}
-        </p>
+        <div>
+          <span className="num">0{i + 1}</span>
+          <span className="room-tag-pill">{r.tag}</span>
+        </div>
+        <h2>{r.name}</h2>
+        <p className="lead">{r.short}</p>
         <div
-          className="room-card"
+          className="meta"
           style={{
-            boxShadow: 'none',
-            background: 'none',
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '10px 18px',
+            fontSize: '0.84rem',
+            color: 'var(--muted)',
+            margin: '16px 0 0',
           }}
         >
-          <div
-            className="meta"
-            style={{
-              margin: '16px 0 0',
-            }}
-          >
-            <span>
-              {I.size}
-              {r.size}
-            </span>
-            <span>
-              {I.bed}
-              {r.bed}
-            </span>
-            <span>
-              {I.user}
-              {r.guests}
-            </span>
-            <span>
-              {I.eye}
-              {r.view}
-            </span>
-          </div>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
+            {I.size}
+            {r.size}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
+            {I.bed}
+            {r.bed}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
+            {I.user}
+            {r.guests}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
+            {I.eye}
+            {r.view}
+          </span>
         </div>
         <ul className="ticks">
           {r.facilities.slice(0, 6).map((f, index) => (
@@ -189,20 +175,8 @@ export function RoomDetail({ r }) {
             <span>View</span>
           </div>
         </div>
-        <span className="eyebrow">About this room</span>
-        <h2
-          style={{
-            fontSize: 'clamp(1.9rem,3vw,2.6rem)',
-          }}
-        >
-          Designed for slow mornings & mountain nights
-        </h2>
-        <p
-          className="lead"
-          style={{
-            maxWidth: 'none',
-          }}
-        >
+        <h2>Designed for slow mornings &amp; mountain nights</h2>
+        <p className="lead" style={{ maxWidth: 'none' }}>
           {r.long}
         </p>
         <h3
@@ -271,12 +245,12 @@ export function RoomDetail({ r }) {
         </ul>
       </div>
       <aside className="book-box">
-        <span className="eyebrow">Reserve</span>
         <h3>{r.name}</h3>
         <p
           style={{
-            fontSize: '.9rem',
+            fontSize: '.88rem',
             color: 'var(--muted)',
+            marginBottom: '16px',
           }}
         >
           Best rates guaranteed when you book direct.

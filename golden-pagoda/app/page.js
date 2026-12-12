@@ -3,52 +3,10 @@ import { BookLink, BookingForm } from '@/components/booking';
 import { Reveal, Counter, Photo, TiltCard } from '@/components/motion';
 import { RoomCards, DistrictCards } from '@/components/content';
 import { Hero, Testimonials } from '@/components/interactive';
+import HomeAmenities from '@/components/home-amenities';
 import metadataByPage from '@/lib/metadata';
 
 export const metadata = metadataByPage['index.html'];
-
-const AMENITIES = [
-  {
-    key: 'service',
-    title: 'Room Service',
-    desc: 'Hot meals and Sikkimese tea brought to your door, round the clock.',
-  },
-  {
-    key: 'dining',
-    title: 'All-Day Dining',
-    desc: 'Indian, Sikkimese, Tibetan and continental favourites from breakfast to dinner.',
-  },
-  {
-    key: 'rooftop',
-    title: 'Rooftop Restaurant & Bar',
-    desc: "Sundowners and dinner with views over Gangtok's twinkling ridges.",
-  },
-  {
-    key: 'wifi',
-    title: 'Free Wi-Fi',
-    desc: 'Complimentary high-speed internet in every room and public area.',
-  },
-  {
-    key: 'desk',
-    title: 'Travel Desk',
-    desc: 'Permits, taxis and sightseeing for Tsomgo, Nathu La & North Sikkim.',
-  },
-  {
-    key: 'heater',
-    title: 'Heated Comfort',
-    desc: 'Room heaters, thick duvets and hot water for cosy winter nights.',
-  },
-  {
-    key: 'power',
-    title: 'Power Backup',
-    desc: 'Uninterrupted power so your stay never skips a beat.',
-  },
-  {
-    key: 'laundry',
-    title: 'Laundry & Porter',
-    desc: 'Same-day laundry and luggage help along the pedestrian promenade.',
-  },
-];
 
 export default function Page() {
   return (
@@ -342,22 +300,7 @@ export default function Page() {
               </Reveal>
 
               <Reveal className="hp-amenity-panel" delay={0.1}>
-                <div className="hp-amenity-panel-head">
-                  <span className="hp-eyebrow">Hospitality Essentials</span>
-                  <h3>Comforts built around Gangtok stays</h3>
-                </div>
-                <ul className="hp-amenity-list">
-                  {AMENITIES.map((item, idx) => (
-                    <li key={item.key} className="hp-amenity-row">
-                      <span className="hp-amenity-num">0{idx + 1}</span>
-                      <span className="hp-amenity-ic">{I[item.key]}</span>
-                      <div className="hp-amenity-text">
-                        <h4>{item.title}</h4>
-                        <p>{item.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                <HomeAmenities />
               </Reveal>
             </div>
           </div>

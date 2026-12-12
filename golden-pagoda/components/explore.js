@@ -157,7 +157,7 @@ export function DistrictPlaces({ district }) {
       <div
         className="chips"
         style={{
-          margin: '0 0 60px',
+          margin: '0 0 36px',
         }}
       >
         <button className={`chip${!category ? ' active' : ''}`} onClick={() => setCategory('')}>

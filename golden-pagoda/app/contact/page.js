@@ -1,137 +1,114 @@
+import H from '@/lib/content';
 import { I } from '@/components/icons';
-import { Reveal, Photo } from '@/components/motion';
+import { Reveal } from '@/components/motion';
 import { ContactForm, Tabs, TabPanel } from '@/components/interactive';
 import metadataByPage from '@/lib/metadata';
+
 export const metadata = metadataByPage['contact.html'];
+
+const C = H.config;
+
 export default function Page() {
   return (
     <main id="main">
-      <section className="page-hero">
-        <Photo
-          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=72"
-          alt="Restaurant table set for dinner"
-        />
-        <div
-          className="container"
-          style={{
-            paddingBottom: '130px',
-          }}
-        >
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <a href="/index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <span>Contact Us</span>
-          </nav>
-          <span className="eyebrow">Contact Us</span>
-          <h1>
-            We'd love to <em>hear from you.</em>
-          </h1>
-          <p className="lead">
-            Reservations, group stays, table bookings or travel help — our team replies quickly, 24
-            × 7.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <div className="container">
-          <div className="contact-cards">
-            <Reveal className="c-card reveal d1" as="div">
-              <div className="ic">{I['pin']}</div>
-              <h4>Visit</h4>
-              <p>
-                Hotel Golden Pagoda
-                <br />
-                M.G. Marg, Gangtok
-                <br />
-                Sikkim 737101
-              </p>
-            </Reveal>
-            <Reveal className="c-card reveal d2" as="div">
-              <div className="ic">{I['phone']}</div>
-              <h4>Call</h4>
-              <a href="tel:+910000000000">+91 XXXXX XXXXX</a>
-              <p>Front desk · 24 × 7</p>
-            </Reveal>
-            <Reveal className="c-card reveal d3" as="div">
-              <div className="ic">{I['mail']}</div>
-              <h4>Email</h4>
-              <a href="mailto:reservations@hotelgoldenpagoda.com">
-                reservations@hotelgoldenpagoda.com
-              </a>
-              <p>Replies within a few hours</p>
-            </Reveal>
-            <Reveal className="c-card reveal d4" as="div">
-              <div className="ic">{I['whatsapp']}</div>
-              <h4>WhatsApp</h4>
-              <a href="https://wa.me/910000000000" target="_blank" rel="noopener">
-                Chat with reservations
-              </a>
-              <p>Quick answers on the go</p>
-            </Reveal>
+      <section className="pg-intro">
+        <div className="container pg-intro-compact">
+          <div>
+            <h1>
+              We&apos;d love to <em className="accent">hear from you.</em>
+            </h1>
+            <p className="lead">
+              Reservations, group stays, rooftop tables or Sikkim travel help — our front desk is
+              available 24 × 7.
+            </p>
           </div>
+          <a
+            className="btn btn-outline btn-sm"
+            href={`https://wa.me/${C.whatsapp}`}
+            target="_blank"
+            rel="noopener"
+          >
+            {I.whatsapp} WhatsApp Desk
+          </a>
         </div>
       </section>
 
       <section className="section">
-        <div
-          className="container split"
-          style={{
-            alignItems: 'start',
-          }}
-        >
-          <Reveal className="reveal" as="div">
-            <span className="eyebrow">Send an Enquiry</span>
+        <div className="container contact-grid">
+          <Reveal className="contact-form-card">
             <h2>
               Plan your stay <em className="accent">with us.</em>
             </h2>
-            <p
-              className="lead"
-              style={{
-                marginBottom: '34px',
-              }}
-            >
-              Tell us a little about your trip and we'll get back with the best options.
+            <p style={{ color: 'var(--muted)', marginBottom: '26px' }}>
+              Share your dates or questions and our reservations team will respond promptly.
             </p>
             <ContactForm />
           </Reveal>
-          <Reveal className="reveal d2" as="div">
+
+          <Reveal className="contact-concierge" delay={0.08}>
+            <div>
+              <h3>Hotel Golden Pagoda</h3>
+              <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.9rem', margin: 0 }}>
+                Direct reservations &amp; 24 × 7 front desk
+              </p>
+            </div>
+
+            <ul className="contact-concierge-list">
+              <li>
+                <span className="contact-concierge-ic">{I.pin}</span>
+                <div>
+                  <small>Address</small>
+                  <span>{C.address}</span>
+                </div>
+              </li>
+              <li>
+                <span className="contact-concierge-ic">{I.phone}</span>
+                <div>
+                  <small>Phone · 24 × 7</small>
+                  <a href={`tel:${C.phoneHref}`}>{C.phone}</a>
+                </div>
+              </li>
+              <li>
+                <span className="contact-concierge-ic">{I.mail}</span>
+                <div>
+                  <small>Email</small>
+                  <a href={`mailto:${C.email}`}>{C.email}</a>
+                </div>
+              </li>
+              <li>
+                <span className="contact-concierge-ic">{I.whatsapp}</span>
+                <div>
+                  <small>WhatsApp</small>
+                  <a href={`https://wa.me/${C.whatsapp}`} target="_blank" rel="noopener">
+                    Chat with reservations
+                  </a>
+                </div>
+              </li>
+            </ul>
+
             <div className="map-embed">
               <iframe
                 title="Google Map — Hotel Golden Pagoda, M.G. Marg, Gangtok"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 src="https://maps.google.com/maps?q=Hotel%20Golden%20Pagoda%2C%20MG%20Marg%2C%20Gangtok%2C%20Sikkim&z=16&output=embed"
-              ></iframe>
+              />
             </div>
-            <div
-              className="guide-card"
-              style={{
-                marginTop: '24px',
-              }}
-            >
-              <h4>Getting to us</h4>
+
+            <div className="contact-arrival">
+              <h4>Arriving at M.G. Marg</h4>
               <ul>
-                <li>
-                  M.G. Marg is pedestrian-only; taxis drop guests at the nearest point a short walk
-                  away.
-                </li>
-                <li>Call us on arrival and our staff will meet you to help with luggage.</li>
-                <li>Airport & NJP station pickups can be arranged on request.</li>
+                <li>M.G. Marg is pedestrian-only; taxis drop guests a short walk from our door.</li>
+                <li>Call on arrival and our staff will meet you to assist with luggage.</li>
+                <li>Bagdogra, Pakyong &amp; NJP pickups can be arranged on request.</li>
               </ul>
               <a
-                className="link-arrow"
-                style={{
-                  marginTop: '16px',
-                }}
+                className="btn btn-gold btn-sm"
                 href="https://www.google.com/maps/dir/?api=1&destination=Hotel%20Golden%20Pagoda%2C%20MG%20Marg%2C%20Gangtok"
                 target="_blank"
                 rel="noopener"
               >
-                Get Directions{' '}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
+                Get Directions {I.arrow}
               </a>
             </div>
           </Reveal>
@@ -139,15 +116,9 @@ export default function Page() {
       </section>
 
       <section className="section bg-sand" id="policies">
-        <div
-          className="container narrow"
-          style={{
-            maxWidth: '960px',
-          }}
-        >
+        <div className="container narrow" style={{ maxWidth: '920px' }}>
           <div className="center">
-            <span className="eyebrow">Policies</span>
-            <h2>Privacy Policy & Terms</h2>
+            <h2>Privacy Policy &amp; Terms</h2>
             <Tabs />
           </div>
 
@@ -159,8 +130,8 @@ export default function Page() {
               </em>
             </p>
             <p>
-              Hotel Golden Pagoda ("we", "us") respects your privacy. This policy explains what
-              information we collect through this website and how we use it.
+              Hotel Golden Pagoda (&quot;we&quot;, &quot;us&quot;) respects your privacy. This
+              policy explains what information we collect through this website and how we use it.
             </p>
             <h3>Information we collect</h3>
             <ul>
@@ -189,7 +160,7 @@ export default function Page() {
               property-management partner. Payment details are processed by that partner and are
               never stored on this website.
             </p>
-            <h3>Sharing & security</h3>
+            <h3>Sharing &amp; security</h3>
             <p>
               We do not sell your personal data. We share it only with service providers who help us
               operate (such as our booking engine) or where required by law. This website is served
@@ -199,19 +170,15 @@ export default function Page() {
             <p>
               You may ask us to access, correct or delete your personal information at any time by
               writing to{' '}
-              <a
-                href="mailto:reservations@hotelgoldenpagoda.com"
-                style={{
-                  color: 'var(--maroon)',
-                }}
-              >
+              <a href="mailto:reservations@hotelgoldenpagoda.com" style={{ color: 'var(--maroon)' }}>
                 reservations@hotelgoldenpagoda.com
               </a>
               .
             </p>
           </TabPanel>
+
           <TabPanel id="terms">
-            <h3>Terms & Conditions</h3>
+            <h3>Terms &amp; Conditions</h3>
             <ul>
               <li>
                 Check-in from 12:00 noon; check-out until 11:00 am. Early check-in / late check-out

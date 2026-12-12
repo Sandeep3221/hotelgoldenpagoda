@@ -1,6 +1,6 @@
 import H, { photo as P } from '@/lib/content';
 import { I } from '@/components/icons';
-import { Photo } from '@/components/motion';
+import { Photo, TiltCard } from '@/components/motion';
 const distUrl = (d) => '/explore/' + d.slug + '.html';
 const distOf = (slug) => H.districts.find((d) => d.slug === slug);
 export default function PlaceCard({ p, q = '' }) {
@@ -22,7 +22,7 @@ export default function PlaceCard({ p, q = '' }) {
   };
   return (
     <article className="place">
-      <div className="media">
+      <TiltCard max={3} className="media zoom">
         <div className="cats">
           {p.cats.slice(0, 2).map((c, index) => (
             <span key={index}>{c}</span>
@@ -33,7 +33,7 @@ export default function PlaceCard({ p, q = '' }) {
           src={P(p.photo, 800, 560)}
           alt={p.name + ', ' + d.name + ' district, Sikkim'}
         />
-      </div>
+      </TiltCard>
       <div className="body">
         <a className="loc" href={distUrl(d)}>
           {I.pin}

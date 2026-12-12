@@ -285,10 +285,7 @@ export function TabPanel({ id, children }) {
 const sections = [
   ['places', 'Places'],
   ['districts', '6 Districts'],
-  ['festivals', 'Festivals & Events'],
-  ['getting-here', 'Accommodation & Transport'],
-  ['documents', 'Documents'],
-  ['tips', 'Smart Tips'],
+  ['planner', 'Permits & Travel'],
   ['faq', 'FAQ'],
 ];
 export function Subnav() {
@@ -319,13 +316,7 @@ export function Subnav() {
       });
   }, [active]);
   return (
-    <nav
-      className="subnav"
-      aria-label="Guide sections"
-      style={{
-        marginTop: '40px',
-      }}
-    >
+    <nav className="subnav" aria-label="Guide sections">
       <div className="container" ref={container}>
         {sections.map(([id, label]) => (
           <a
