@@ -28,6 +28,18 @@ export default function Header() {
 
   const [open, setOpen] = useState(false);
   const [scroll, setScroll] = useState(0);
+  const [formVisible, setFormVisible] = useState(false);
+
+  useEffect(() => {
+    const visible = new Set();
+    setFormVisible(false);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target));
+      setFormVisible(visible.size > 0);
+    });
+    document.querySelectorAll('main form').forEach(form => observer.observe(form));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   const navRef = useRef(null);
   const pillRef = useRef(null);
@@ -103,7 +115,11 @@ export default function Header() {
   }, [resetPillToActive]);
 
   useEffect(() => {
-    const update = () => setScroll(window.scrollY);
+    // Render only when a visibility threshold changes, not on every scroll pixel.
+    const update = () => {
+      const y = window.scrollY;
+      setScroll(y > 700 ? 701 : y > 500 ? 501 : y > 360 ? 361 : y > 24 ? 25 : 0);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
@@ -256,12 +272,12 @@ export default function Header() {
         </div>
       </div>
 
-      <div className={'fab' + (scroll > 360 && !open ? ' fab-ready' : '')}>
+      <div className={'fab' + (scroll > 360 && !open && !formVisible ? ' fab-ready' : '')}>
         <button
           type="button"
           className={'top' + (scroll > 700 && !open ? ' show' : '')}
           aria-label="Back to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}
         >
           {I.up}
         </button>
@@ -281,7 +297,7 @@ export default function Header() {
         </a>
       </div>
 
-      <div className={'mobile-book' + (scroll > 500 && !open ? ' show' : '')}>
+      <div className={'mobile-book' + (scroll > 500 && !open && !formVisible ? ' show' : '')}>
         <a className="call" href={'tel:' + C.phoneHref} aria-label="Call hotel">
           {I.phone}
         </a>

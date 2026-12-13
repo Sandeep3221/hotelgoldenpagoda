@@ -25,23 +25,7 @@ export default async function Page({ params }) {
 
   return (
     <main id="main">
-      <section className="pg-intro">
-        <div className="container pg-intro-compact">
-          <div>
-            <span className="pg-kicker">
-              <span className="dot" aria-hidden="true" />
-              {r.tag} · {r.size}
-            </span>
-            <h1>{r.name}</h1>
-            <p className="lead">{r.short}</p>
-          </div>
-          <Link className="btn btn-outline btn-sm" href="/rooms">
-            All Rooms {I.arrow}
-          </Link>
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="section room-detail-start">
         <div className="container room-detail">
           <RoomDetail r={r} />
         </div>

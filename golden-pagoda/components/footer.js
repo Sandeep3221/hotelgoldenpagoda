@@ -19,8 +19,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="f-desc">
-              A warm Sikkimese welcome in the heart of Gangtok — steps from M.G. Marg&apos;s
-              cafés, monasteries and mountain views.
+              A family-run hotel on M.G. Marg, Gangtok.
             </p>
             <div className="socials">
               <a href={C.socials.instagram} aria-label="Instagram">

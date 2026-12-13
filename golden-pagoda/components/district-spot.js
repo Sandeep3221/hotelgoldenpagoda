@@ -1,6 +1,6 @@
 import { photo as P } from '@/lib/content';
 import { Photo, Reveal, TiltCard } from '@/components/motion';
-export default function DistrictSpot({ p, d, i, total }) {
+export default function DistrictSpot({ p, d }) {
   return (
     <Reveal className="spot" as="article">
       <TiltCard max={3} className="media zoom">
@@ -11,9 +11,6 @@ export default function DistrictSpot({ p, d, i, total }) {
         />
       </TiltCard>
       <div>
-        <span className="idx">
-          {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </span>
         <h2 style={{ marginTop: '8px' }}>{p.name}</h2>
         <div className="cat-row">
           {p.cats.map((c, index) => (

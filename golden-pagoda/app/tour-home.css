@@ -848,8 +848,85 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
 }
 
 /* ---------- Shared Section Typography ---------- */
+.section.room-detail-start,
+.pg-intro.explore-intro {
+  padding-top: calc(var(--header-h) + 24px);
+}
+
+.room-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 16px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.room-specs > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.room-specs svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  stroke-width: 1.5;
+  color: var(--maroon);
+}
+
+.explore-intro-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--ink);
+}
+
+.explore-intro-banner > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  z-index: -2;
+}
+
+.explore-intro-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 15, 13, .8), rgba(11, 15, 13, .3));
+  z-index: -1;
+}
+
+.explore-intro-copy {
+  padding: clamp(24px, 4vw, 56px);
+  color: #fff;
+}
+
+.explore-intro-copy h1 {
+  color: inherit;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+}
+
+.explore-intro-copy .accent { color: var(--gold); }
+.explore-intro-copy .lead { color: rgba(255, 255, 255, .85); max-width: 40ch; }
+.explore-intro .search-panel { margin-top: 16px; }
+
+@media (max-width: 1024px) {
+  .room-detail-main { display: contents; }
+  .room-detail-media { order: 0; }
+  .room-detail > .book-box { order: 1; }
+  .room-detail-copy { order: 2; }
+}
+
 .hp-section {
-  padding: clamp(64px, 7.5vw, 108px) 0;
+  padding: clamp(64px, 6vw, 88px) 0;
   background: var(--bg-primary);
 }
 
@@ -1324,14 +1401,6 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
   margin: 0;
 }
 
-.hp-amenity-counter {
-  font-family: var(--f-display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--brand-gold);
-  letter-spacing: 0.08em;
-}
-
 .hp-amenity-selector {
   display: flex;
   flex-direction: column;
@@ -1341,7 +1410,7 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
 .hp-amenity-tab {
   width: 100%;
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-columns: 38px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
   text-align: left;
@@ -1397,24 +1466,7 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
   display: block;
   font-size: 0.78rem;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hp-amenity-tab-badge {
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.05);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.hp-amenity-tab.active .hp-amenity-tab-badge {
-  background: rgba(123, 30, 43, 0.1);
-  color: var(--brand-maroon);
+  white-space: normal;
 }
 
 .hp-amenity-spotlight {
@@ -2435,9 +2487,6 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
     line-height: 1.38;
     margin-top: 2px;
   }
-  .hp-amenity-tab-badge {
-    display: none;
-  }
   .ex-planner-head {
     gap: 14px;
     margin-bottom: 18px;
@@ -2477,7 +2526,7 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
     gap: 8px;
   }
   .ex-zone-btn .pill {
-    white-space: nowrap;
+    white-space: normal;
     max-width: 100%;
   }
   .ex-zone-btn,
@@ -2492,7 +2541,7 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
     gap: 12px;
   }
   .ex-pass-status {
-    white-space: nowrap;
+    white-space: normal;
     font-size: 0.7rem;
     padding: 4px 10px;
   }
@@ -2832,11 +2881,6 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
     font-size: 1.18rem;
     line-height: 1.2;
   }
-  .hp-amenity-counter {
-    white-space: nowrap;
-    flex: none;
-    font-size: 0.76rem;
-  }
   .hp-amenity-selector {
     gap: 6px;
   }
@@ -2934,8 +2978,8 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
   }
   .fab a,
   .fab button {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
   }
   .fab svg {
     width: 19px;
@@ -3018,8 +3062,8 @@ body.has-hero .site-header:not(.scrolled) .nav a.nav-link.active {
     letter-spacing: 0.1em;
   }
   .burger {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   .booking-fields {
     grid-template-columns: 1fr;

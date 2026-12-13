@@ -1,4 +1,4 @@
-import { Photo, TiltCard } from '@/components/motion';
+import { Photo, Reveal } from '@/components/motion';
 import { DistrictCards } from '@/components/content';
 import { FAQ, Subnav } from '@/components/interactive';
 import { ExploreProvider, SearchPanel, SearchResults } from '@/components/explore';
@@ -11,42 +11,20 @@ export default function Page() {
   return (
     <ExploreProvider>
       <main id="main">
-        <section className="pg-intro">
+        <section className="pg-intro explore-intro">
           <div className="container">
-            <div className="pg-intro-split">
-              <div>
-                <h1>
-                  Explore Gangtok <em className="accent">&amp; all of Sikkim.</em>
-                </h1>
-                <p className="lead">
-                  Six districts, one Himalayan state — from glacial lakes at 5,000 m to tea gardens
-                  and quiet monasteries, all reachable from M.G. Marg.
-                </p>
+            <Reveal className="explore-intro-banner">
+              <Photo
+                src="https://images.unsplash.com/photo-1571401835393-8c5f35328320?auto=format&fit=crop&w=1600&q=75"
+                alt="Prayer flags against snow-capped peaks in Sikkim"
+                fetchPriority="high"
+                sizes="100vw"
+              />
+              <div className="explore-intro-copy">
+                <h1>Explore <em className="accent">Sikkim.</em></h1>
+                <p className="lead">Lakes, monasteries and tea gardens across six districts.</p>
               </div>
-              <div className="pg-intro-mosaic">
-                <TiltCard max={4} className="media zoom tile-a">
-                  <Photo
-                    src="https://images.unsplash.com/photo-1571401835393-8c5f35328320?auto=format&fit=crop&w=1200&q=75"
-                    alt="Prayer flags against snow-capped peaks in Sikkim"
-                    fetchPriority="high"
-                  />
-                </TiltCard>
-                <div className="tile-stack">
-                  <TiltCard max={4} className="media zoom tile-b">
-                    <Photo
-                      src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=72"
-                      alt="Alpine lake in Sikkim"
-                    />
-                  </TiltCard>
-                  <TiltCard max={4} className="media zoom tile-c">
-                    <Photo
-                      src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=72"
-                      alt="Tea gardens and green ridges"
-                    />
-                  </TiltCard>
-                </div>
-              </div>
-            </div>
+            </Reveal>
             <SearchPanel />
           </div>
         </section>
@@ -63,10 +41,10 @@ export default function Page() {
           <div className="container">
             <div className="sec-head split">
               <h2>
-                Choose your <em className="accent">corner of Sikkim.</em>
+                Sikkim&apos;s <em className="accent">six districts.</em>
               </h2>
               <p className="lead">
-                Tap a district for places to visit, driving distances and ideal seasons.
+                Places, distances and seasons by district.
               </p>
             </div>
             <div className="dest-grid">
@@ -80,7 +58,7 @@ export default function Page() {
         <section className="section" id="faq">
           <div className="container">
             <div className="sec-head center">
-              <h2>Good to know before you go</h2>
+              <h2>Travel questions</h2>
             </div>
             <FAQ />
           </div>

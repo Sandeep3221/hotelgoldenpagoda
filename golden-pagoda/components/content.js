@@ -11,9 +11,9 @@ export function RoomCard({ r, i = 0 }) {
     <Reveal className={'room-card reveal d' + (i + 1)} delay={i * 0.08} as="article">
       <TiltCard max={4} className="room-card-tilt">
         <Link className="media zoom" href={roomUrl(r)}>
-          <span className="tag">{r.tag}</span>
           <Photo
             loading="lazy"
+            sizes="(max-width: 767px) 90vw, (max-width: 1024px) 50vw, 33vw"
             src={P(r.photos[0], 900, 680)}
             alt={r.name + ' at Hotel Golden Pagoda, M.G. Marg Gangtok'}
           />
@@ -54,7 +54,8 @@ export function RoomShowcase() {
       <Carousel className="carousel reveal" as="div">
         {r.photos.map((p, k) => (
           <Photo
-            loading={(k ? 'lazy' : '') || undefined}
+            loading={i === 0 && k === 0 ? 'eager' : 'lazy'}
+            fetchPriority={i === 0 && k === 0 ? 'high' : undefined}
             src={P(p, 1200, 900)}
             alt={r.name + ' photo ' + (k + 1)}
             key={k}
@@ -62,39 +63,12 @@ export function RoomShowcase() {
         ))}
       </Carousel>
       <Reveal className="reveal d1" as="div">
-        <div>
-          <span className="num">0{i + 1}</span>
-          <span className="room-tag-pill">{r.tag}</span>
-        </div>
         <h2>{r.name}</h2>
         <p className="lead">{r.short}</p>
-        <div
-          className="meta"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '10px 18px',
-            fontSize: '0.84rem',
-            color: 'var(--muted)',
-            margin: '16px 0 0',
-          }}
-        >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
-            {I.size}
-            {r.size}
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
-            {I.bed}
-            {r.bed}
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
-            {I.user}
-            {r.guests}
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
-            {I.eye}
-            {r.view}
-          </span>
+        <div className="room-specs">
+          {[[I.size, r.size], [I.bed, r.bed], [I.user, r.guests], [I.eye, r.view]].map(([icon, value]) => (
+            <span key={value}>{icon}<span>{value}</span></span>
+          ))}
         </div>
         <ul className="ticks">
           {r.facilities.slice(0, 6).map((f, index) => (
@@ -105,7 +79,7 @@ export function RoomShowcase() {
           ))}
         </ul>
         <div className="actions">
-          <BookLink className="btn">Book This Room {I.arrow}</BookLink>
+          <BookLink className="btn">Book Now {I.arrow}</BookLink>
           <Link className="link-arrow" href={roomUrl(r)}>
             Room Details {I.arrow}
           </Link>
@@ -129,7 +103,7 @@ export function DistrictCards() {
           <div className="in">
             <small>{d.region}</small>
             <h3>{d.name}</h3>
-            <p>{d.intro.split('. ')[0]}.</p>
+            <p>{d.intro}</p>
           </div>
         </Link>
       </TiltCard>
@@ -152,101 +126,105 @@ export function Festivals() {
 export function RoomDetail({ r }) {
   return (
     <>
-      <div>
-        <RoomGallery room={r} />
-        <div className="spec-row">
-          <div className="spec">
-            {I.size}
-            <b>{r.size}</b>
-            <span>Room size</span>
-          </div>
-          <div className="spec">
-            {I.bed}
-            <b>{r.bed}</b>
-            <span>Bedding</span>
-          </div>
-          <div className="spec">
-            {I.user}
-            <b>{r.guests.split(' +')[0]}</b>
-            <span>Occupancy</span>
-          </div>
-          <div className="spec">
-            {I.eye}
-            <b>{r.view.split(' /')[0]}</b>
-            <span>View</span>
-          </div>
+      <div className="room-detail-main">
+        <div className="room-detail-media">
+          <RoomGallery room={r} />
         </div>
-        <h2>Designed for slow mornings &amp; mountain nights</h2>
-        <p className="lead" style={{ maxWidth: 'none' }}>
-          {r.long}
-        </p>
-        <h3
-          style={{
-            marginTop: '40px',
-          }}
-        >
-          In-room amenities
-        </h3>
-        <ul className="amen-list">
-          {r.amenities.map((a, index) => (
-            <li key={index}>
-              {I[a === 'phone' ? 'phoneI' : a] || I.check}
-              {H.amenityLabels[a]}
+        <div className="room-detail-copy">
+          <div className="spec-row">
+            <div className="spec">
+              {I.size}
+              <b>{r.size}</b>
+              <span>Room size</span>
+            </div>
+            <div className="spec">
+              {I.bed}
+              <b>{r.bed}</b>
+              <span>Bedding</span>
+            </div>
+            <div className="spec">
+              {I.user}
+              <b>{r.guests.split(' +')[0]}</b>
+              <span>Occupancy</span>
+            </div>
+            <div className="spec">
+              {I.eye}
+              <b>{r.view.split(' /')[0]}</b>
+              <span>View</span>
+            </div>
+          </div>
+          <h2>About this room</h2>
+          <p className="lead" style={{ maxWidth: 'none' }}>
+            {r.long}
+          </p>
+          <h3
+            style={{
+              marginTop: '40px',
+            }}
+          >
+            In-room amenities
+          </h3>
+          <ul className="amen-list">
+            {r.amenities.map((a, index) => (
+              <li key={index}>
+                {I[a === 'phone' ? 'phoneI' : a] || I.check}
+                {H.amenityLabels[a]}
+              </li>
+            ))}
+          </ul>
+          <h3>Facilities & services</h3>
+          <ul
+            className="ticks"
+            style={{
+              listStyle: 'none',
+              padding: '0',
+              columns: '2',
+              margin: '20px 0 40px',
+            }}
+          >
+            {r.facilities.map((f, index) => (
+              <li
+                style={{
+                  display: 'flex',
+                  gap: '10px',
+                  alignItems: 'center',
+                  marginBottom: '12px',
+                  breakInside: 'avoid',
+                }}
+                key={index}
+              >
+                {I.check}
+                {f}
+              </li>
+            ))}
+          </ul>
+          <h3>Good to know</h3>
+          <ul className="policy-list">
+            <li>
+              <span>Check-in</span>
+              <b>From 12:00 noon</b>
             </li>
-          ))}
-        </ul>
-        <h3>Facilities & services</h3>
-        <ul
-          className="ticks"
-          style={{
-            listStyle: 'none',
-            padding: '0',
-            columns: '2',
-            margin: '20px 0 40px',
-          }}
-        >
-          {r.facilities.map((f, index) => (
-            <li
-              style={{
-                display: 'flex',
-                gap: '10px',
-                alignItems: 'center',
-                marginBottom: '12px',
-                breakInside: 'avoid',
-              }}
-              key={index}
-            >
-              {I.check}
-              {f}
+            <li>
+              <span>Check-out</span>
+              <b>Until 11:00 am</b>
             </li>
-          ))}
-        </ul>
-        <h3>Good to know</h3>
-        <ul className="policy-list">
-          <li>
-            <span>Check-in</span>
-            <b>From 12:00 noon</b>
-          </li>
-          <li>
-            <span>Check-out</span>
-            <b>Until 11:00 am</b>
-          </li>
-          <li>
-            <span>Maximum occupancy</span>
-            <b>{r.guests}</b>
-          </li>
-          <li>
-            <span>Children</span>
-            <b>Welcome · extra bed on request</b>
-          </li>
-          <li>
-            <span>Smoking</span>
-            <b>Non-smoking room</b>
-          </li>
-        </ul>
+            <li>
+              <span>Maximum occupancy</span>
+              <b>{r.guests}</b>
+            </li>
+            <li>
+              <span>Children</span>
+              <b>Welcome · extra bed on request</b>
+            </li>
+            <li>
+              <span>Smoking</span>
+              <b>Non-smoking room</b>
+            </li>
+          </ul>
+        </div>
       </div>
       <aside className="book-box">
-        <h3>{r.name}</h3>
+        <h1>{r.name}</h1>
         <p
           style={{
             fontSize: '.88rem',
@@ -254,7 +232,7 @@ export function RoomDetail({ r }) {
             marginBottom: '16px',
           }}
         >
-          Best rates guaranteed when you book direct.
+          Check rates for your dates.
         </p>
         <BookingForm compact={true} />
         <hr

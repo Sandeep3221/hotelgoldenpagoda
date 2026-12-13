@@ -13,11 +13,10 @@ export default function Page() {
           <div className="container pg-intro-compact">
             <div>
               <h1>
-                Weather, alerts &amp; <em className="accent">road conditions.</em>
+                Weather <em className="accent">&amp; travel updates.</em>
               </h1>
               <p className="lead">
-                Live 5-day mountain forecasts paired with official IMD and Sikkim disaster-control
-                links.
+                Five-day forecasts and official advisory links.
               </p>
             </div>
             <LiveStatus />
@@ -34,7 +33,7 @@ export default function Page() {
             <div className="sec-head split" style={{ margin: '52px 0 24px' }}>
               <h2 style={{ margin: 0 }}>Across Sikkim</h2>
               <p className="lead" style={{ fontSize: '.94rem' }}>
-                Live Open-Meteo conditions and 5-day outlook for key towns and passes.
+                Conditions and forecasts for towns and passes.
               </p>
             </div>
             <WeatherCards />
@@ -106,7 +105,7 @@ export default function Page() {
             <div className="sec-head split">
               <h2>Official government sources</h2>
               <p className="lead">
-                Authoritative channels to verify before travelling to high-altitude passes.
+                Check current warnings before departure.
               </p>
             </div>
             <div className="source-grid">

@@ -227,8 +227,7 @@ export default function ExplorePlanner() {
               Plan like a <em className="accent">local.</em>
             </h2>
             <p className="lead">
-              Permits, mountain routes, seasonal festivals and practical rules — all in one
-              interactive field guide.
+              Permits, routes, festivals and practical travel advice.
             </p>
           </div>
           <div
@@ -239,9 +238,9 @@ export default function ExplorePlanner() {
           >
             <span ref={tabPillRef} className="ex-mode-pill" aria-hidden="true" />
             {[
-              ['permits', '01 · Permits & Entry'],
-              ['transport', '02 · Getting Here'],
-              ['festivals', '03 · Festivals & Tips'],
+              ['permits', 'Permits & Entry'],
+              ['transport', 'Getting Here'],
+              ['festivals', 'Festivals & Tips'],
             ].map(([id, label]) => (
               <button
                 key={id}
@@ -331,7 +330,7 @@ export default function ExplorePlanner() {
                   Ask Our Travel Desk {I.arrow}
                 </Link>
                 <Link className="ex-pass-link" href="/live-conditions">
-                  Check live road status {I.arrow}
+                  Weather &amp; road advice {I.arrow}
                 </Link>
               </div>
             </div>

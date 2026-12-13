@@ -729,7 +729,9 @@ img.broken {
   padding: 26px;
 }
 
-.book-box h3 {
+.book-box h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
   margin-bottom: 4px;
 }
 
@@ -1880,6 +1882,7 @@ mark {
 }
 
 .check input {
+  flex: none;
   margin-top: 4px;
   accent-color: var(--maroon);
 }
@@ -1888,6 +1891,9 @@ mark {
   color: var(--maroon);
   text-decoration: underline;
 }
+
+.check > span { min-width: 0; }
+.tab-panel a { overflow-wrap: anywhere; }
 
 .toast {
   position: fixed;

@@ -14,17 +14,13 @@ export default function Page() {
         <div className="container pg-intro-split">
           <Reveal>
             <h1>
-              Rooted in Gangtok, <em className="accent">right on M.G. Marg.</em>
+              Our hotel <em className="accent">on M.G. Marg.</em>
             </h1>
             <p className="lead">
-              A family-run hotel on Gangtok&apos;s pedestrian promenade — pairing calm, wood-accented
-              rooms and khada-scarf warmth with cafés, bookshops and mountain views just outside
-              your door.
+              A family-run hotel with wood-accented rooms, steps from Gangtok&apos;s cafés and bookshops.
             </p>
             <p style={{ marginTop: '14px', color: 'var(--muted)', maxWidth: '54ch' }}>
-              Named for the pagoda-roofed monasteries across Sikkim&apos;s ridges and the golden
-              dawn light over Kangchenjunga, our local team handles permits, local tips and unhurried
-              hospitality.
+              Our name reflects Sikkim&apos;s pagoda-roofed monasteries and dawn light over Kangchenjunga. Our local team helps with permits and travel.
             </p>
             <div className="stats">
               <div className="stat">
@@ -76,11 +72,10 @@ export default function Page() {
         <div className="container">
           <div className="sec-head split">
             <h2>
-              The perfect base for <em className="accent">every Gangtok story.</em>
+              Gangtok <em className="accent">on foot.</em>
             </h2>
             <p className="lead">
-              M.G. Marg is Gangtok&apos;s living room — stay here and step straight onto the
-              promenade without needing a cab.
+              Step straight onto the pedestrian promenade.
             </p>
           </div>
           <div className="grid g4">
@@ -125,7 +120,7 @@ export default function Page() {
           <div className="sec-head split">
             <h2>Hospitality, the Sikkimese way</h2>
             <p className="lead" style={{ color: 'rgba(255,255,255,0.72)' }}>
-              Four quiet promises from arrival to departure.
+              Help throughout your stay.
             </p>
           </div>
           <div className="timeline">
@@ -135,15 +130,15 @@ export default function Page() {
             </Reveal>
             <Reveal className="tl" delay={0.06}>
               <b>Rest</b>
-              <p>Spotless rooms, heaters and thick duvets for deep, quiet mountain sleep.</p>
+              <p>Rooms with heaters and thick duvets.</p>
             </Reveal>
             <Reveal className="tl" delay={0.12}>
               <b>Explore</b>
-              <p>Permits, cabs and routes planned by locals who know every hairpin bend.</p>
+              <p>Local help with permits, cabs and routes.</p>
             </Reveal>
             <Reveal className="tl" delay={0.18}>
               <b>Return</b>
-              <p>A rooftop dinner under the stars — and a promise to welcome you back.</p>
+              <p>Rooftop dining after a day out.</p>
             </Reveal>
           </div>
         </div>
@@ -159,8 +154,8 @@ export default function Page() {
             />
             <div className="row">
               <div>
-                <h2>Stay at the centre of it all.</h2>
-                <p>Book direct for our best available rates and instant confirmation.</p>
+                <h2>Stay on M.G. Marg.</h2>
+                <p>Check rates and availability online.</p>
               </div>
               <div className="actions">
                 <BookLink className="btn btn-gold">Book Now {I.arrow}</BookLink>

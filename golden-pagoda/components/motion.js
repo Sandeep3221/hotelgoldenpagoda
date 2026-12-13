@@ -1,6 +1,7 @@
 'use client';
 
 import { Children, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { I } from './icons';
 import { photo } from '@/lib/content';
 import localImages from '@/lib/images';
@@ -211,14 +212,17 @@ export function Counter({ end, suffix = '', children, ...props }) {
   );
 }
 
-export function Photo({ parallax = false, className = '', style, src, ...props }) {
+export function Photo({ parallax = false, className = '', style, src, loading, ...props }) {
   const ref = useRef(null);
   const [broken, setBroken] = useState(false);
   const [offset, setOffset] = useState(null);
   const resolvedSrc = resolveLocalSrc(src);
+  const imageId = typeof src === 'string' ? src.match(/photo-([0-9]+-[a-z0-9]+)/i)?.[1] : null;
+  const dimensions = localImages[imageId];
+  const ImageComponent = dimensions ? Image : 'img';
 
   useEffect(() => {
-    if (!parallax || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if (!parallax || matchMedia('(prefers-reduced-motion:reduce)').matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
     let frame;
     const update = () => {
       cancelAnimationFrame(frame);
@@ -240,9 +244,12 @@ export function Photo({ parallax = false, className = '', style, src, ...props }
   }, [parallax]);
 
   return (
-    <img
+    <ImageComponent
       ref={ref}
       src={resolvedSrc}
+      {...(dimensions && { ...dimensions, sizes: '(max-width: 767px) 100vw, (max-width: 1200px) 60vw, 50vw' })}
+      loading={loading ?? (props.fetchPriority === 'high' ? 'eager' : 'lazy')}
+      decoding="async"
       {...props}
       className={`${className}${broken ? ' broken' : ''}`}
       style={{
@@ -322,6 +329,7 @@ export function RoomGallery({ room }) {
           <Photo
             key={p}
             loading={k ? 'lazy' : undefined}
+            fetchPriority={k === 0 ? 'high' : undefined}
             src={photo(p, 1600, 1000)}
             alt={`${room.name} — high resolution photo ${k + 1}`}
           />
@@ -335,7 +343,7 @@ export function RoomGallery({ room }) {
             aria-label={`Show photo ${k + 1}`}
             onClick={() => setIndex(k)}
           >
-            <Photo loading="lazy" src={photo(p, 240, 180)} alt="" />
+            <Photo loading="lazy" sizes="(max-width: 767px) 18vw, 160px" src={photo(p, 240, 180)} alt="" />
           </button>
         ))}
       </div>

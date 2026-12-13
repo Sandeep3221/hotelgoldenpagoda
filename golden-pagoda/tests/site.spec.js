@@ -180,3 +180,70 @@ test('hero and review timers restart when the active dot is selected', async ({ 
   await page.clock.fastForward(2000);
   await expect(page.getByRole('button', { name: 'Review 2', exact: true })).toHaveClass('active');
 });
+
+for (const width of [320, 360, 375, 390, 425, 768, 1024, 1440]) {
+  test(`all 15 routes: layout and screenshots at ${width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(180000);
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const route of ['', ...pages]) {
+      await page.goto(`/${route}`);
+      await expect(page.locator('main h1')).toBeVisible();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        for (let y = 0; y < document.body.scrollHeight; y += 800) {
+          window.scrollTo(0, y);
+          await new Promise(resolve => setTimeout(resolve, 20));
+        }
+        window.scrollTo(0, 0);
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
+      // Inspect content edges as well as scrollWidth: root clipping must not hide failures.
+      const overflow = await page.locator('main').evaluate(main => [...main.querySelectorAll('h1,h2,h3,p,input,select,textarea,iframe')]
+        .filter(el => !el.closest('.track, .hp-rooms-rail') && el.getClientRects().length)
+        .filter(el => { const r = el.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1; })
+        .map(el => `${el.tagName}.${el.className}: ${el.textContent.slice(0,60)}`));
+      expect(overflow, route || '/').toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), route || '/').toBeLessThanOrEqual(1);
+      await page.screenshot({ path: testInfo.outputPath(`${route.replaceAll('/', '-') || 'home'}-${width}.png`), fullPage: true });
+    }
+  });
+}
+
+test('320px touch controls, consent, map sizing and keyboard amenities', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const firstTab = page.getByRole('tab', { name: /All-Day/ });
+  await firstTab.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: /Travel & Permit/ })).toBeFocused();
+  await expect(page.locator('#amenity-panel')).toContainText('registered Sikkim taxis');
+  expect(await page.evaluate(() => Boolean(window.__lenis))).toBe(false);
+  await page.goto('/contact');
+  expect(await page.locator('.check > span').evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(200);
+  const map = await page.locator('.map-embed').evaluate(el => {
+    const frame = el.querySelector('iframe');
+    return { width: el.clientWidth, height: el.clientHeight, frameWidth: frame.clientWidth, frameHeight: frame.clientHeight };
+  });
+  expect(map.frameWidth).toBe(map.width);
+  expect(map.frameHeight).toBe(map.height);
+  await page.locator('#f-msg').scrollIntoViewIfNeeded();
+  await page.locator('#f-msg').focus();
+  await expect(page.locator('.mobile-book')).not.toHaveClass(/show/);
+  await expect(page.locator('.fab')).not.toHaveClass(/fab-ready/);
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+  await page.locator('.drawer').evaluate(el => { if (el.getAttribute('aria-hidden') !== 'true') throw new Error('Menu remained open'); });
+  await page.locator('.f-top a[href="/explore"]').click();
+  await page.locator('#planner').scrollIntoViewIfNeeded();
+  await expect(page.locator('.mobile-book')).toHaveClass(/show/);
+  await page.getByRole('button', { name: 'Foreign Nationals', exact: true }).click();
+  await page.locator('.ex-zone-btn').filter({ hasText: 'Nathu La Pass' }).click();
+  await expect(page.locator('.ex-pass-card')).toContainText('Not permitted');
+  await page.getByRole('tab', { name: 'Getting Here', exact: true }).click();
+  await expect(page.locator('.ex-panel')).toContainText('Bagdogra');
+  await page.getByRole('tab', { name: 'Festivals & Tips', exact: true }).click();
+  await expect(page.locator('.ex-panel')).toContainText('Losar');
+});

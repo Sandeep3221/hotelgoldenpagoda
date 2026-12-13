@@ -15,11 +15,10 @@ export default function Page() {
         <div className="container pg-intro-compact">
           <div>
             <h1>
-              We&apos;d love to <em className="accent">hear from you.</em>
+              Contact <em className="accent">us.</em>
             </h1>
             <p className="lead">
-              Reservations, group stays, rooftop tables or Sikkim travel help — our front desk is
-              available 24 × 7.
+              Our 24-hour front desk helps with bookings, dining and travel.
             </p>
           </div>
           <a
@@ -37,10 +36,10 @@ export default function Page() {
         <div className="container contact-grid">
           <Reveal className="contact-form-card">
             <h2>
-              Plan your stay <em className="accent">with us.</em>
+              Send an <em className="accent">enquiry.</em>
             </h2>
             <p style={{ color: 'var(--muted)', marginBottom: '26px' }}>
-              Share your dates or questions and our reservations team will respond promptly.
+              Share your dates or questions.
             </p>
             <ContactForm />
           </Reveal>

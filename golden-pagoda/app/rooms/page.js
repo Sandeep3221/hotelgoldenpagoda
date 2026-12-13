@@ -15,14 +15,14 @@ export default function Page() {
           <div className="pg-intro-compact">
             <div>
               <h1>
-                Three ways to <em className="accent">stay beautifully.</em>
+                Rooms <em className="accent">&amp; suites.</em>
               </h1>
               <p className="lead">
                 Calm, heated, Wi-Fi-connected rooms and suites directly above M.G. Marg.
               </p>
             </div>
             <Link className="link-arrow" href="/contact">
-              Group or custom enquiries {I.arrow}
+              Group enquiries {I.arrow}
             </Link>
           </div>
           <div className="booking" aria-label="Check availability">
@@ -52,7 +52,7 @@ export default function Page() {
             <Reveal className="comfort-item" delay={0.06}>
               <div className="ic">{I.heater}</div>
               <h4>Room Heater</h4>
-              <p>Cosy warmth on crisp Himalayan evenings.</p>
+              <p>Heating for mountain evenings.</p>
             </Reveal>
             <Reveal className="comfort-item" delay={0.12}>
               <div className="ic">{I.tv}</div>
@@ -80,13 +80,12 @@ export default function Page() {
               <div>
                 <h2>Planning a family or group stay?</h2>
                 <p>
-                  Talk to our reservations desk for multi-room bookings, airport transfers and
-                  custom Sikkim itineraries.
+                  Ask about multi-room bookings, transfers and itineraries.
                 </p>
               </div>
               <div className="actions">
                 <Link className="btn btn-gold" href="/contact">
-                  Send an Enquiry {I.arrow}
+                  Enquire {I.arrow}
                 </Link>
               </div>
             </div>

@@ -109,9 +109,8 @@ HGP.rooms = [
     slug: 'deluxe',
     name: 'Deluxe Room',
     tag: 'Most Booked',
-    short:
-      'A warm, wood-accented retreat right above M.G. Marg — ideal for couples and solo travellers who want the city at their doorstep.',
-    long: "Our Deluxe Rooms pair handcrafted Sikkimese detailing with every modern comfort. Wake up to the soft hum of M.G. Marg below, sip a cup of Temi tea by the window, and step straight into Gangtok's liveliest promenade. Thoughtfully sized, quietly elegant and designed for restful mountain nights.",
+    short: 'Wood-accented rooms above M.G. Marg for couples and solo travellers.',
+    long: 'Sikkimese detailing, city views and direct access to the promenade. Choose a king or twin bed.',
     size: '260 sq ft',
     bed: 'King or Twin',
     guests: '2 Adults + 1 Child',
@@ -131,9 +130,8 @@ HGP.rooms = [
     slug: 'premier',
     name: 'Premier Valley View',
     tag: 'Valley View',
-    short:
-      "Larger interiors and wide windows framing Gangtok's terraced hills and, on clear mornings, the snow line of the Himalaya.",
-    long: "Designed for travellers who like a little more room to unwind, the Premier Valley View rooms feature a lounge corner, generous wardrobe space and broad windows that open onto Gangtok's rolling ridges. On crisp winter mornings the distant peaks glow gold — the view our hotel is named for.",
+    short: 'Larger rooms overlooking terraced hills, with Himalayan views on clear mornings.',
+    long: 'A lounge corner, generous wardrobe space and broad windows overlooking Gangtok’s ridges.',
     size: '320 sq ft',
     bed: 'King Bed',
     guests: '2 Adults + 1 Child',
@@ -153,9 +151,8 @@ HGP.rooms = [
     slug: 'suite',
     name: 'Golden Pagoda Suite',
     tag: 'Signature',
-    short:
-      'Our most spacious stay — a separate living area, premium furnishings and a private slice of Himalayan calm for families and special occasions.',
-    long: 'The Golden Pagoda Suite is our signature stay — a separate living room for evenings in, a serene bedroom dressed in fine linen and a bath built for long soaks after a day in the mountains. Perfect for families, honeymooners and anyone marking a moment worth remembering in Gangtok.',
+    short: 'Our largest room category, with a separate living area for families and special occasions.',
+    long: 'A separate living room, bedroom with fine linen and a bath for a soak after sightseeing.',
     size: '450 sq ft',
     bed: 'King + Sofa Bed',
     guests: '3 Adults + 1 Child',
@@ -224,8 +221,7 @@ HGP.districts = [
     distance: "You're here",
     altitude: '1,650 m',
     bestFor: 'Monasteries, lakes, city life',
-    intro:
-      "Sikkim's capital is a ridge-top city of monasteries, viewpoints and lively bazaars — with the high-altitude lakes and passes of the Indo-China border only a few hours' drive away. M.G. Marg, where our hotel stands, is its beating heart.",
+    intro: 'Gangtok brings together monasteries, viewpoints and bazaars around M.G. Marg. High-altitude lakes and border passes are a few hours away.',
   },
   {
     slug: 'mangan',
@@ -236,8 +232,7 @@ HGP.districts = [
     distance: '≈ 65 km',
     altitude: '956 – 5,430 m',
     bestFor: 'Snow, glacial lakes, valleys',
-    intro:
-      'The wild north — home to the Lepcha heartland of Dzongu, the rhododendron-filled Yumthang Valley and the sacred, high-altitude Gurudongmar Lake. Travel here is by permit with registered local operators.',
+    intro: 'Visit Dzongu, Yumthang Valley and Gurudongmar Lake. Permits and registered local operators are required.',
   },
   {
     slug: 'namchi',
@@ -248,8 +243,7 @@ HGP.districts = [
     distance: '≈ 78 km',
     altitude: '1,315 m',
     bestFor: 'Pilgrim sites, tea gardens',
-    intro:
-      "Sikkim's sunny south is a land of giant statues, sweeping views and the state's only tea estate at Temi. Easy roads and pleasant weather make it a perfect two-day loop from Gangtok.",
+    intro: 'Explore pilgrimage sites and Temi, Sikkim’s only tea estate, on a two-day loop from Gangtok.',
   },
   {
     slug: 'gyalshing',
@@ -260,8 +254,7 @@ HGP.districts = [
     distance: '≈ 115 km',
     altitude: '1,500 – 2,100 m',
     bestFor: 'Kangchenjunga views, history',
-    intro:
-      "The cradle of Sikkim's history — Yuksom saw the coronation of the first Chogyal in 1642. Today Pelling offers some of the finest close-up views of Kangchenjunga anywhere.",
+    intro: 'Yuksom hosted the first Chogyal’s coronation in 1642. Nearby Pelling offers Kangchenjunga views.',
   },
   {
     slug: 'pakyong',
@@ -272,8 +265,7 @@ HGP.districts = [
     distance: '≈ 32 km',
     altitude: '1,400 – 4,000 m',
     bestFor: 'Old Silk Route, airport',
-    intro:
-      "Home to Sikkim's greenfield airport and the legendary zig-zag roads of the Old Silk Route through Zuluk and Gnathang — one of the most dramatic mountain drives in India.",
+    intro: 'Home to Sikkim’s airport and the Old Silk Route through Zuluk and Gnathang.',
   },
   {
     slug: 'soreng',
@@ -284,8 +276,7 @@ HGP.districts = [
     distance: '≈ 120 km',
     altitude: '1,200 – 4,100 m',
     bestFor: 'Rhododendrons, quiet villages',
-    intro:
-      "Sikkim's newest district is its gentlest — forested ridges, homestay villages and the rhododendron sanctuary of Barsey, ablaze with colour every spring.",
+    intro: 'Forested ridges, homestay villages and spring rhododendrons at Barsey sanctuary.',
   },
 ];
 
@@ -344,7 +335,7 @@ HGP.places = [
     photo: 'heritage',
     time: '2 hrs',
     dist: '≈ 3 km',
-    desc: 'A world-renowned museum and library of Buddhist iconography, rare manuscripts and thangka paintings.',
+    desc: 'A museum and library of Buddhist iconography, rare manuscripts and thangka paintings.',
   },
   {
     d: 'gangtok',
@@ -362,7 +353,7 @@ HGP.places = [
     photo: 'pinkRange',
     time: 'Sunrise',
     dist: '≈ 8 km',
-    desc: 'The best spot near the city for a clear-weather sunrise over Kangchenjunga and Siniolchu.',
+    desc: 'Sunrise views of Kangchenjunga and Siniolchu in clear weather.',
   },
   {
     d: 'gangtok',
@@ -371,7 +362,7 @@ HGP.places = [
     photo: 'waterfall',
     time: '2 hrs',
     dist: '≈ 7 km',
-    desc: 'A landscaped park and waterfall celebrating the shamanic traditions of Sikkim — great with children.',
+    desc: 'A park and waterfall celebrating Sikkim’s shamanic traditions.',
   },
   // Mangan
   {
@@ -399,7 +390,7 @@ HGP.places = [
     photo: 'cabinSnow',
     time: 'Overnight',
     dist: '≈ 118 km',
-    desc: 'A picture-book mountain village of wooden houses, apple orchards and a self-governing Dzumsa council.',
+    desc: 'A mountain village with wooden houses, apple orchards and a self-governing Dzumsa council.',
   },
   {
     d: 'mangan',
@@ -408,7 +399,7 @@ HGP.places = [
     photo: 'snowPeaks',
     time: 'Half day',
     dist: '≈ 165 km · 4,700 m',
-    desc: 'Where the road ends among snow and ice — a true taste of the high Himalaya beyond Yumthang.',
+    desc: 'The end of the road beyond Yumthang, surrounded by snow and ice.',
   },
   {
     d: 'mangan',
@@ -435,7 +426,7 @@ HGP.places = [
     photo: 'poppies',
     time: '2 hrs',
     dist: '≈ 130 km',
-    desc: 'Home to dozens of rhododendron species near Yumthang — a riot of colour in April and May.',
+    desc: 'Dozens of rhododendron species near Yumthang, flowering in April and May.',
   },
   // Namchi
   {
@@ -463,7 +454,7 @@ HGP.places = [
     photo: 'tea',
     time: 'Half day',
     dist: '≈ 60 km',
-    desc: "Sikkim's only tea estate — emerald slopes producing some of India's finest organic tea. Taste a fresh brew on site.",
+    desc: "Sikkim’s only tea estate, with organic tea to taste on site.",
   },
   {
     d: 'namchi',
@@ -472,7 +463,7 @@ HGP.places = [
     photo: 'stupa',
     time: 'Half day',
     dist: '≈ 65 km',
-    desc: 'Tathagata Tsal — a magnificent Buddha statue set amid manicured gardens with views to the snowy north.',
+    desc: 'Tathagata Tsal: a Buddha statue in landscaped gardens with mountain views.',
   },
   {
     d: 'namchi',
@@ -481,7 +472,7 @@ HGP.places = [
     photo: 'hikers',
     time: 'Full day',
     dist: '≈ 70 km',
-    desc: 'A sacred Lepcha hill with a rewarding forest hike to a summit tower and 360° Himalayan panorama.',
+    desc: 'A sacred Lepcha hill with a forest hike to a summit tower and Himalayan views.',
   },
   {
     d: 'namchi',
@@ -509,7 +500,7 @@ HGP.places = [
     photo: 'heritage',
     time: '2 hrs',
     dist: '≈ 110 km',
-    desc: "The atmospheric remains of Sikkim's second royal capital, reached by a gentle forest walk.",
+    desc: "The remains of Sikkim’s second royal capital, reached by a forest walk.",
   },
   {
     d: 'gyalshing',
@@ -518,7 +509,7 @@ HGP.places = [
     photo: 'pinkRange',
     time: 'Overnight',
     dist: '≈ 115 km',
-    desc: 'A small hill town with front-row views of Kangchenjunga — especially magical at sunrise.',
+    desc: 'A hill town with Kangchenjunga views, especially at sunrise.',
   },
   {
     d: 'gyalshing',
@@ -564,7 +555,7 @@ HGP.places = [
     photo: 'bike',
     time: '2 days',
     dist: '≈ 90 km · 2,850 m',
-    desc: "The famed 32 hair-pin bends of an ancient trade route between Tibet and Bengal — a photographer's and biker's dream. Permit required.",
+    desc: "An old Tibet–Bengal trade route with 32 hairpin bends. Permit required.",
   },
   {
     d: 'pakyong',
@@ -573,7 +564,7 @@ HGP.places = [
     photo: 'redPeaks',
     time: 'Sunrise',
     dist: '≈ 100 km',
-    desc: 'The best place to see the Zuluk zig-zags laid out below with Kangchenjunga on the horizon.',
+    desc: 'A viewpoint over Zuluk’s zigzag roads, with Kangchenjunga on the horizon.',
   },
   {
     d: 'pakyong',
@@ -591,7 +582,7 @@ HGP.places = [
     photo: 'duskLake',
     time: 'Half day',
     dist: '≈ 65 km',
-    desc: 'A tranquil, boot-shaped lake ringed by forest, with boating and a peaceful village nearby.',
+    desc: 'A forest-ringed, boot-shaped lake with boating and a nearby village.',
   },
   {
     d: 'pakyong',
@@ -600,7 +591,7 @@ HGP.places = [
     photo: 'aboveClouds',
     time: '1 hr',
     dist: '≈ 32 km',
-    desc: "One of India's highest airports, built on a mountain ridge — a striking feat of engineering.",
+    desc: "An airport built on a mountain ridge, among India’s highest.",
   },
   {
     d: 'pakyong',
@@ -646,7 +637,7 @@ HGP.places = [
     photo: 'mistyHills',
     time: 'Half day',
     dist: '≈ 115 km',
-    desc: 'A sleepy market village with old gumpas and mixed Lepcha, Limboo and Nepali heritage.',
+    desc: 'A market village with old gumpas and Lepcha, Limboo and Nepali heritage.',
   },
   {
     d: 'soreng',
@@ -655,7 +646,7 @@ HGP.places = [
     photo: 'cloudTown',
     time: '2 hrs',
     dist: '≈ 120 km',
-    desc: 'The young district headquarters — a small, friendly hill bazaar with valley views.',
+    desc: 'The district headquarters, with a hill bazaar and valley views.',
   },
   {
     d: 'soreng',

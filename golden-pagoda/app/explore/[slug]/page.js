@@ -80,7 +80,7 @@ export default async function Page({ params }) {
           <div className="sec-head split">
             <h2>Keep exploring Sikkim</h2>
             <Link className="btn btn-outline btn-sm" href="/explore">
-              Full Sikkim Guide {I.arrow}
+              Sikkim Guide {I.arrow}
             </Link>
           </div>
           <div className="d-switch">
@@ -104,11 +104,11 @@ export default async function Page({ params }) {
             />
             <div className="row">
               <div>
-                <h2>Make Gangtok your base camp.</h2>
+                <h2>Stay in Gangtok.</h2>
                 <p>Our travel desk plans permits, cabs and day trips across all six districts.</p>
               </div>
               <div className="actions">
-                <BookLink className="btn btn-gold">Book Your Stay {I.arrow}</BookLink>
+                <BookLink className="btn btn-gold">Book Now {I.arrow}</BookLink>
                 <Link className="btn btn-light" href="/contact">
                   Plan a Trip
                 </Link>

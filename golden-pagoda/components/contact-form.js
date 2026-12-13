@@ -106,8 +106,7 @@ export default function ContactForm() {
             checked={values.consent}
             onChange={change}
           />{' '}
-          I agree to the <a href="#privacy">Privacy Policy</a> and consent to being contacted about
-          my enquiry.
+          <span>I agree to the <a href="#privacy">Privacy Policy</a> and consent to being contacted about my enquiry.</span>
         </label>
         <div className="full">
           <button className="btn" type="submit">

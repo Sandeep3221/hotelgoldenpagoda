@@ -60,24 +60,28 @@ export default function Page() {
               src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=2200&q=72"
               alt="Himalayan town at sunrise near Gangtok, Sikkim"
               fetchPriority="high"
+              sizes="100vw"
             />
           </div>
           <div className="hero-slide">
             <Photo
               src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=2200&q=72"
               alt="Valley view room at Hotel Golden Pagoda"
+              sizes="100vw"
             />
           </div>
           <div className="hero-slide">
             <Photo
               src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=2200&q=72"
               alt="Rooftop bar at Hotel Golden Pagoda"
+              sizes="100vw"
             />
           </div>
           <div className="hero-slide">
             <Photo
               src="https://images.unsplash.com/photo-1571401835393-8c5f35328320?auto=format&fit=crop&w=2200&q=72"
               alt="Prayer flags against the Himalaya, Sikkim"
+              sizes="100vw"
             />
           </div>
 
@@ -86,7 +90,7 @@ export default function Page() {
               <span className="hp-star" aria-hidden="true">
                 ✦
               </span>
-              Welcome to Gangtok · Sikkim
+              Gangtok · Sikkim
             </div>
             <h1>
               Wake up on <em className="hp-editorial">M.G. Marg</em>,{' '}
@@ -94,8 +98,7 @@ export default function Page() {
               beneath the Himalaya.
             </h1>
             <p className="lead">
-              A warm Sikkimese welcome at the very heart of Gangtok — where mountain mornings,
-              monastery bells and the city&apos;s favourite promenade are just outside your door.
+              A family-run hotel on Gangtok&apos;s pedestrian promenade.
             </p>
             <div className="hero-actions">
               <BookLink magnetic className="btn btn-maroon">
@@ -118,10 +121,8 @@ export default function Page() {
           <div className="container">
             <div className="hp-story-head">
               <Reveal>
-                <span className="hp-eyebrow">Our Story</span>
                 <h2 className="hp-editorial-h2">
-                  The address everyone in Gangtok{' '}
-                  <em className="hp-editorial">already knows.</em>
+                  At home on <em className="hp-editorial">M.G. Marg.</em>
                 </h2>
               </Reveal>
               <div className="hp-stamp" aria-hidden="true">
@@ -169,13 +170,10 @@ export default function Page() {
 
               <Reveal className="hp-story-copy" delay={0.12}>
                 <p className="hp-lead-copy">
-                  Hotel Golden Pagoda sits on M.G. Marg — Gangtok&apos;s beloved, pedestrian-only
-                  boulevard. Step out for coffee, souvenirs and evening strolls; step back in to
-                  calm rooms, unhurried service and the flavours of Sikkim.
+                  Step out for cafés, shops and evening strolls. Return to wood-accented rooms and Sikkimese cooking.
                 </p>
                 <p className="hp-muted-copy">
-                  We are a family-run hotel built on old-fashioned Himalayan hospitality: we remember
-                  your name, arrange your permits and point you to the momo stall the locals love.
+                  Our local team helps with permits, transport and places to eat.
                 </p>
 
                 <div className="hp-stats">
@@ -199,7 +197,7 @@ export default function Page() {
 
                 <div className="hp-story-cta">
                   <Link className="btn btn-outline" href="/about">
-                    Discover our story {I.arrow}
+                    About the Hotel {I.arrow}
                   </Link>
                 </div>
               </Reveal>
@@ -211,9 +209,8 @@ export default function Page() {
           <div className="container">
             <div className="hp-sec-head">
               <Reveal>
-                <span className="hp-eyebrow">Rooms &amp; Suites</span>
                 <h2>
-                  Rest well, <em className="hp-editorial">wake inspired.</em>
+                  Rooms <em className="hp-editorial">&amp; suites.</em>
                 </h2>
               </Reveal>
               <Link className="btn btn-outline" href="/rooms">
@@ -232,14 +229,12 @@ export default function Page() {
           <div className="container">
             <div className="hp-sec-head">
               <Reveal>
-                <span className="hp-eyebrow">Amenities &amp; Dining</span>
                 <h2>
-                  Everything you need, <em className="hp-editorial">nothing you don&apos;t.</em>
+                  Dining <em className="hp-editorial">&amp; amenities.</em>
                 </h2>
               </Reveal>
               <p className="hp-sec-lead">
-                Thoughtful comforts designed for mountain travellers — from a hot cup of tea on
-                arrival to a rooftop table at sunset.
+                Rooftop dining, room service and a local travel desk.
               </p>
             </div>
 
@@ -255,12 +250,10 @@ export default function Page() {
                   <div className="hp-rooftop-body">
                     <span className="hp-pill-tag">Rooftop Restaurant &amp; Bar</span>
                     <h3>
-                      Dinner with a view of the{' '}
-                      <em className="hp-editorial">whole of Gangtok.</em>
+                      Dine <em className="hp-editorial">above Gangtok.</em>
                     </h3>
                     <p>
-                      From steaming thukpa and hand-folded momos to tandoor classics and
-                      continental plates — paired with local brews and city lights beneath you.
+                      Momos, thukpa, Indian and continental dishes, with local brews.
                     </p>
                     <div className="hp-hours">
                       <div>
@@ -311,18 +304,16 @@ export default function Page() {
           <div className="container">
             <div className="hp-sec-head">
               <Reveal>
-                <span className="hp-eyebrow">Explore Sikkim</span>
                 <h2>
-                  Six districts. <em className="hp-editorial">Endless stories.</em>
+                  Explore <em className="hp-editorial">Sikkim.</em>
                 </h2>
               </Reveal>
               <div className="hp-sec-right">
                 <p className="hp-sec-lead">
-                  Monasteries, glacial lakes, tea gardens and the Old Silk Route — our guide to
-                  every corner of Sikkim begins at your hotel door.
+                  Find monasteries, lakes, tea gardens and the Old Silk Route.
                 </p>
                 <Link className="btn btn-outline" href="/explore">
-                  Open the Sikkim Guide {I.arrow}
+                  View Sikkim Guide {I.arrow}
                 </Link>
               </div>
             </div>
@@ -337,13 +328,7 @@ export default function Page() {
           <div className="container">
             <div className="hp-testimonials-card">
               <div className="hp-testi-head">
-                <span className="hp-pill-dark">
-                  <span className="hp-star" aria-hidden="true">
-                    ✦
-                  </span>
-                  Guest Stories
-                </span>
-                <h2>Words from our guests</h2>
+                <h2>Guest reviews</h2>
               </div>
 
               <Testimonials />
@@ -383,18 +368,16 @@ export default function Page() {
               <div className="hp-cta-scrim" />
               <div className="hp-cta-row">
                 <div>
-                  <span className="hp-eyebrow hp-eyebrow-light">Plan with confidence</span>
-                  <h2>Check live weather &amp; road conditions before you travel.</h2>
+                  <h2>Before you travel.</h2>
                   <p>
-                    Real-time forecasts for Gangtok, Tsomgo, Nathu La and North Sikkim — plus
-                    official disaster alerts and road updates.
+                    Live forecasts, sample road statuses and official advisory links.
                   </p>
                 </div>
                 <div className="hp-cta-actions">
                   <Link className="btn btn-gold" href="/live-conditions">
                     Live Conditions {I.arrow}
                   </Link>
-                  <BookLink className="btn btn-glass">Book Your Stay</BookLink>
+                  <BookLink className="btn btn-glass">Book Now</BookLink>
                 </div>
               </div>
             </Reveal>

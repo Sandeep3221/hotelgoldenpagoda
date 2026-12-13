@@ -8,40 +8,36 @@ import { BookLink } from '@/components/booking';
 const ITEMS = [
   {
     key: 'rooftop',
-    num: '01',
     title: 'All-Day & Rooftop Dining',
     badge: '7 am – 10:30 pm',
     short: 'Sikkimese, Tibetan, Indian & continental kitchens.',
     detail:
-      'Start with Temi tea and hot breakfast, or unwind upstairs at sunset with steamed momos, thukpa, tandoor plates and local brews.',
+      'Breakfast with Temi tea; rooftop meals and local brews later in the day.',
     ctaLabel: 'Reserve a Table',
     ctaHref: '/contact',
   },
   {
     key: 'desk',
-    num: '02',
     title: 'Travel & Permit Desk',
     badge: 'Local Concierge',
     short: 'Tsomgo, Nathu La & North Sikkim logistics.',
     detail:
-      'Our local desk arranges restricted-area permits, registered Sikkim taxis and tailored day trips right from the lobby.',
+      'Arrange permits, registered Sikkim taxis and day trips at the lobby desk.',
     ctaLabel: 'Explore Sikkim',
     ctaHref: '/explore',
   },
   {
     key: 'heater',
-    num: '03',
     title: 'Heated Comfort & Linen',
     badge: 'Winter Ready',
     short: 'Room heaters, thick duvets & 24-hr hot water.',
     detail:
-      'Designed for crisp mountain nights — every category includes winter heating, warm timber accents and restful bedding.',
+      'Winter heating and warm bedding in every room category.',
     ctaLabel: 'Explore Rooms',
     ctaHref: '/rooms',
   },
   {
     key: 'service',
-    num: '04',
     title: '24 × 7 Room Service & Porter',
     badge: 'Round the Clock',
     short: 'In-room meals, same-day laundry & luggage help.',
@@ -52,12 +48,11 @@ const ITEMS = [
   },
   {
     key: 'wifi',
-    num: '05',
     title: 'High-Speed Wi-Fi & Backup',
     badge: 'Always Connected',
     short: 'Complimentary Wi-Fi & uninterrupted power.',
     detail:
-      'Seamless complimentary Wi-Fi across rooms and dining areas backed by full power backup so stays never skip a beat.',
+      'Free Wi-Fi in rooms and dining areas, with power backup.',
     ctaLabel: 'Contact Desk',
     ctaHref: '/contact',
   },
@@ -71,12 +66,8 @@ export default function HomeAmenities() {
     <div className="hp-amenity-interactive">
       <div className="hp-amenity-interactive-head">
         <div>
-          <span className="hp-eyebrow">Hospitality Essentials</span>
-          <h3>Everything sorted at M.G. Marg</h3>
+          <h3>Hotel amenities</h3>
         </div>
-        <span className="hp-amenity-counter">
-          {current.num} / 0{ITEMS.length}
-        </span>
       </div>
 
       <div className="hp-amenity-selector" role="tablist" aria-label="Hotel amenities">
@@ -87,7 +78,19 @@ export default function HomeAmenities() {
               key={item.key}
               type="button"
               role="tab"
+              id={`amenity-${item.key}`}
+              aria-controls="amenity-panel"
+              tabIndex={isActive ? 0 : -1}
               aria-selected={isActive}
+              onKeyDown={(event) => {
+                const next = event.key === 'Home' ? 0 : event.key === 'End' ? ITEMS.length - 1 :
+                  ['ArrowDown', 'ArrowRight'].includes(event.key) ? (idx + 1) % ITEMS.length :
+                  ['ArrowUp', 'ArrowLeft'].includes(event.key) ? (idx + ITEMS.length - 1) % ITEMS.length : null;
+                if (next === null) return;
+                event.preventDefault();
+                setActive(next);
+                document.getElementById(`amenity-${ITEMS[next].key}`)?.focus();
+              }}
               onClick={() => setActive(idx)}
               onMouseEnter={() => setActive(idx)}
               className={`hp-amenity-tab${isActive ? ' active' : ''}`}
@@ -97,13 +100,12 @@ export default function HomeAmenities() {
                 <strong>{item.title}</strong>
                 <small>{item.short}</small>
               </span>
-              <span className="hp-amenity-tab-badge">{item.badge}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="hp-amenity-spotlight" role="tabpanel">
+      <div className="hp-amenity-spotlight" role="tabpanel" id="amenity-panel" aria-labelledby={`amenity-${current.key}`}>
         <div className="hp-spotlight-top">
           <span className="hp-spotlight-ic">{I[current.key]}</span>
           <span className="hp-spotlight-pill">{current.badge}</span>
