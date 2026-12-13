@@ -132,6 +132,11 @@ export default function Header() {
   useEffect(() => {
     const prevOpen = wasOpenRef.current;
     wasOpenRef.current = open;
+    const items = drawerLinksRef.current.filter(Boolean);
+
+    document.documentElement.classList.toggle('menu-open', open);
+    document.body.classList.toggle('menu-open', open);
+
     if (open) {
       window.__lenis?.stop();
       const close = (e) => {
@@ -140,13 +145,14 @@ export default function Header() {
       window.addEventListener('keydown', close);
 
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const items = drawerLinksRef.current.filter(Boolean);
         gsap.killTweensOf(items);
         gsap.fromTo(
           items,
           { y: 18, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.42, stagger: 0.045, ease: 'power3.out', delay: 0.06 },
         );
+      } else {
+        gsap.set(items, { clearProps: 'transform,opacity' });
       }
 
       const focusTimer = setTimeout(() => {
@@ -158,10 +164,20 @@ export default function Header() {
         window.removeEventListener('keydown', close);
       };
     } else if (prevOpen) {
+      gsap.killTweensOf(items);
+      gsap.set(items, { clearProps: 'transform,opacity' });
       window.__lenis?.start();
       burgerRef.current?.focus({ preventScroll: true });
     }
   }, [open]);
+
+  useEffect(() => {
+    return () => {
+      document.documentElement.classList.remove('menu-open');
+      document.body.classList.remove('menu-open');
+      window.__lenis?.start();
+    };
+  }, []);
 
   return (
     <>
@@ -169,14 +185,7 @@ export default function Header() {
         Skip to content
       </a>
       <div className={open ? 'menu-open' : ''}>
-        {open && (
-          <style>
-            {
-              'body{overflow:hidden}.fab,.mobile-book{opacity:0!important;visibility:hidden!important;pointer-events:none!important}'
-            }
-          </style>
-        )}
-        <header className={'site-header' + (scroll > 24 ? ' scrolled' : '')}>
+        <header className={'site-header' + (scroll > 24 ? ' scrolled' : '')} data-lenis-prevent>
           <div className="container">
             <Link className="brand" href="/" aria-label="Hotel Golden Pagoda — Home">
               {I.logo}
@@ -239,7 +248,7 @@ export default function Header() {
           </div>
         </header>
 
-        <div className="drawer" aria-hidden={!open} inert={!open}>
+        <div className="drawer" aria-hidden={!open} inert={!open ? true : undefined} data-lenis-prevent>
           <div className="drawer-inner">
             <nav className="drawer-links" aria-label="Mobile navigation">
               {NAV.map((n, i) => (

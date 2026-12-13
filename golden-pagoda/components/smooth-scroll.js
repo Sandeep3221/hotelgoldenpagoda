@@ -12,6 +12,7 @@ export default function SmoothScrollProvider({ children }) {
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      prevent: (node) => Boolean(node.closest?.('.drawer, .site-header')),
     });
     window.__lenis = lenis;
 
